@@ -1,0 +1,168 @@
+/* ==========================================================
+   天使圣裁 · 设计令牌
+   浅色「圣白」：白垩石膏底、暖炭墨、钢银甲灰、古铜金、微一抹绯红。
+   暗色「夜祷」：黑曜石夜空、烛火暖白、月光银、圣环金辉。
+   仅定义令牌，组件结构沿用 assets/css/style.css。
+   ========================================================== */
+:root {
+  --paper:  #f2efe8;
+  --paper2: #faf8f3;
+  --ink:    #26241f;
+  --ink2:   #5f5b52;
+  --ink3:   #6e685d;
+
+  /* 主强调（钢甲深灰）/ 辅色 / 极浅底 / 线 / 古金 / 绯红 */
+  --green:  #3b4249;
+  --green2: #56606a;
+  --pale:   #e8e3d7;
+  --line:   #d8d2c4;
+  --gold:   #7a5b24;
+  --red:    #8f2f28;
+
+  --on-accent: #faf8f3;
+  --danger-bg: #f5e6e2;
+  --warn-bg:   #f4ecdc;
+  --warn-line: #d6bd88;
+
+  --hero-grad:
+    radial-gradient(ellipse at 76% 26%, rgba(196, 162, 96, .18), transparent 46%),
+    radial-gradient(ellipse at 14% 12%, rgba(255, 253, 247, .85), transparent 52%),
+    linear-gradient(172deg, #ebe6da 0%, #f2efe8 56%, #ece8df 100%);
+  --card-grad: linear-gradient(160deg, #fbfaf6, #f3efe6);
+  --code-bg:   #23262b;
+  --code-ink:  #ece7dc;
+
+  --btn-grad:  linear-gradient(165deg, #4c545d 0%, #3b4249 60%, #2b3036 100%);
+  --btn-grad-hover: linear-gradient(165deg, #5d6772 0%, #495159 60%, #363d45 100%);
+  --btn-ink:   #faf8f3;
+  --btn-line-hover: #c9ab6c;
+
+  --radius: 4px;
+  --shadow: 0 3px 18px rgba(45, 40, 30, .07);
+
+  /* 字体层级：标题高对比衬线 / 正文衬线 / UI 黑体 / 数字 Georgia / 代码等宽 */
+  --font-display: Georgia, "Times New Roman", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-body: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-num: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-ui);
+
+  /* 骨架旧令牌兼容 */
+  --primary: var(--green);
+  --primary-dark: #2b3036;
+  --bg: var(--paper);
+  --card: var(--paper2);
+  --text: var(--ink);
+  --muted: var(--ink2);
+  --border: var(--line);
+
+  /* 圣裁私有令牌 */
+  --sj-brass: #b89652;
+  --sj-brass-soft: rgba(184, 150, 82, .32);
+  --sj-ring: rgba(146, 113, 52, .32);
+  --sj-ring-strong: rgba(122, 91, 36, .48);
+  --sj-bracket: rgba(122, 91, 36, .40);
+  --sj-mat: #efebe1;
+  --sj-frame-bg: #f6f3ec;
+  --sj-frame-edge: #b9a276;
+  --sj-frame-glow: 0 26px 56px rgba(62, 51, 30, .16), 0 4px 14px rgba(62, 51, 30, .08);
+  --sj-nav-bg: rgba(250, 248, 243, .94);
+  --sj-card-shadow-hover: 0 14px 32px rgba(45, 40, 30, .13);
+  --sj-art-shadow: rgba(45, 40, 30, .1);
+  --sj-ease: cubic-bezier(.22, 1, .36, 1);
+  --reveal-y: 10px;
+  --reveal-dur: .7s;
+}
+
+/* ---------- 暗色：夜祷 ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:  #101318;
+    --paper2: #181c24;
+    --ink:    #ece7db;
+    --ink2:   #ada799;
+    --ink3:   #999384;
+    --green:  #d4b77c;
+    --green2: #e6ce9b;
+    --pale:   #242a35;
+    --line:   #2c3340;
+    --gold:   #d8ba7d;
+    --red:    #e28a7f;
+    --on-accent: #14171d;
+    --danger-bg: #311d1b;
+    --warn-bg:   #2d2518;
+    --warn-line: #5c4b2b;
+    --hero-grad:
+      radial-gradient(ellipse at 76% 26%, rgba(212, 183, 124, .13), transparent 48%),
+      radial-gradient(ellipse at 14% 10%, rgba(52, 64, 86, .25), transparent 55%),
+      linear-gradient(172deg, #131822 0%, #101318 56%, #12151b 100%);
+    --card-grad: linear-gradient(160deg, #1b2029, #151920);
+    --code-bg:   #0b0d11;
+    --code-ink:  #d8d2c4;
+    --btn-grad:  linear-gradient(165deg, #dcc38d 0%, #c2a56a 60%, #a2854c 100%);
+    --btn-grad-hover: linear-gradient(165deg, #ead09b 0%, #cfb276 60%, #af9157 100%);
+    --btn-ink:   #16181d;
+    --btn-line-hover: #f0d8a6;
+    --shadow: 0 4px 22px rgba(0, 0, 0, .42);
+    --primary: #d4b77c;
+    --primary-dark: #e4ca94;
+    --sj-brass: #d4b77c;
+    --sj-brass-soft: rgba(212, 183, 124, .3);
+    --sj-ring: rgba(212, 183, 124, .26);
+    --sj-ring-strong: rgba(224, 196, 134, .42);
+    --sj-bracket: rgba(212, 183, 124, .34);
+    --sj-mat: #151920;
+    --sj-frame-bg: #1b2029;
+    --sj-frame-edge: #6e5b36;
+    --sj-frame-glow: 0 28px 64px rgba(0, 0, 0, .6), 0 0 40px rgba(212, 183, 124, .08);
+    --sj-nav-bg: rgba(16, 19, 24, .94);
+    --sj-card-shadow-hover: 0 16px 36px rgba(0, 0, 0, .52);
+    --sj-art-shadow: rgba(0, 0, 0, .4);
+  }
+}
+
+html[data-theme="dark"] {
+  --paper:  #101318;
+  --paper2: #181c24;
+  --ink:    #ece7db;
+  --ink2:   #ada799;
+  --ink3:   #999384;
+  --green:  #d4b77c;
+  --green2: #e6ce9b;
+  --pale:   #242a35;
+  --line:   #2c3340;
+  --gold:   #d8ba7d;
+  --red:    #e28a7f;
+  --on-accent: #14171d;
+  --danger-bg: #311d1b;
+  --warn-bg:   #2d2518;
+  --warn-line: #5c4b2b;
+  --hero-grad:
+    radial-gradient(ellipse at 76% 26%, rgba(212, 183, 124, .13), transparent 48%),
+    radial-gradient(ellipse at 14% 10%, rgba(52, 64, 86, .25), transparent 55%),
+    linear-gradient(172deg, #131822 0%, #101318 56%, #12151b 100%);
+  --card-grad: linear-gradient(160deg, #1b2029, #151920);
+  --code-bg:   #0b0d11;
+  --code-ink:  #d8d2c4;
+  --btn-grad:  linear-gradient(165deg, #dcc38d 0%, #c2a56a 60%, #a2854c 100%);
+  --btn-grad-hover: linear-gradient(165deg, #ead09b 0%, #cfb276 60%, #af9157 100%);
+  --btn-ink:   #16181d;
+  --btn-line-hover: #f0d8a6;
+  --shadow: 0 4px 22px rgba(0, 0, 0, .42);
+  --primary: #d4b77c;
+  --primary-dark: #e4ca94;
+  --sj-brass: #d4b77c;
+  --sj-brass-soft: rgba(212, 183, 124, .3);
+  --sj-ring: rgba(212, 183, 124, .26);
+  --sj-ring-strong: rgba(224, 196, 134, .42);
+  --sj-bracket: rgba(212, 183, 124, .34);
+  --sj-mat: #151920;
+  --sj-frame-bg: #1b2029;
+  --sj-frame-edge: #6e5b36;
+  --sj-frame-glow: 0 28px 64px rgba(0, 0, 0, .6), 0 0 40px rgba(212, 183, 124, .08);
+  --sj-nav-bg: rgba(16, 19, 24, .94);
+  --sj-card-shadow-hover: 0 16px 36px rgba(0, 0, 0, .52);
+  --sj-art-shadow: rgba(0, 0, 0, .4);
+}

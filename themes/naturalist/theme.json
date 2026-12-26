@@ -1,0 +1,17 @@
+{
+  "name": "博物学图鉴",
+  "version": "1.0.0",
+  "author": "php-blog-nav",
+  "description": "纸感底色、墨绿与烫金、宋体标题。参考植物百科全书的图鉴排版，适合读书笔记与知识整理型站点。",
+  "requires": {
+    "base": "1"
+  },
+  "supports": {
+    "dark_mode": true,
+    "post_cover": true,
+    "sidebar": true,
+    "featured_nav": true,
+    "home_cover": true
+  },
+  "screenshots": []
+}

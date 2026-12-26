@@ -1,0 +1,42 @@
+{
+  "name": "烈火消防",
+  "version": "1.1.0",
+  "author": "php-blog-nav",
+  "description": "消防车红、警示黄与深灰三色体系，消防车、警灯、水带元素点缀。高对比、清晰悬停反馈与状态提示，适配桌面与移动端，兼顾键盘操作与无障碍访问。",
+  "requires": {
+    "base": "1"
+  },
+  "supports": {
+    "dark_mode": true,
+    "post_cover": true,
+    "sidebar": true,
+    "featured_nav": true,
+    "home_cover": true
+  },
+  "default_mode": "dark",
+  "screenshots": [
+    "assets/screenshot.png"
+  ],
+  "options": {
+    "ft_eyebrow": {
+      "label": "横幅眉题",
+      "type": "text",
+      "default": "消防车技术研究与工程知识"
+    },
+    "ft_tagline": {
+      "label": "横幅英文副题",
+      "type": "text",
+      "default": "Fire Apparatus Technology"
+    },
+    "ft_search_placeholder": {
+      "label": "搜索框占位文字",
+      "type": "text",
+      "default": "搜索消防技术与网址..."
+    },
+    "ft_footer_desc": {
+      "label": "页脚简介",
+      "type": "textarea",
+      "default": "专注消防装备技术，探索消防车辆工程设计。"
+    }
+  }
+}

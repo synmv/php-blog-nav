@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#dbe7ff"/><stop offset="1" stop-color="#eef3ff"/>
+  </linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <g fill="none" stroke="#8fa8d8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="470" y="220" width="260" height="190" rx="18"/>
+    <circle cx="545" cy="285" r="24"/>
+    <path d="M485 395 L575 315 L640 370 L680 335 L715 395"/>
+  </g>
+  <text x="600" y="480" text-anchor="middle" font-family="sans-serif" font-size="30" fill="#7c90b8">图片暂时无法加载</text>
+</svg>

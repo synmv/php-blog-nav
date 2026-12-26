@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" role="img" aria-label="水墨江南插画：远山、石拱桥、白墙黛瓦、垂柳、乌篷船与烟雨">
+  <defs>
+    <linearGradient id="jnPaper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f6ef"/>
+      <stop offset=".55" stop-color="#f1f1e9"/>
+      <stop offset="1" stop-color="#e7eeea"/>
+    </linearGradient>
+    <linearGradient id="jnHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fa8a1" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#8fa8a1" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="jnWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9d9d4" stop-opacity=".72"/>
+      <stop offset=".45" stop-color="#dde8e3" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#eef2ec"/>
+    </linearGradient>
+    <linearGradient id="jnRoof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d4a47"/>
+      <stop offset="1" stop-color="#586662"/>
+    </linearGradient>
+    <linearGradient id="jnWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbfaf4"/>
+      <stop offset="1" stop-color="#e9eee8"/>
+    </linearGradient>
+    <radialGradient id="jnMist" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fbfbf6" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#fbfbf6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="jnBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="jnBlurSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- 宣纸底 -->
+  <rect width="640" height="420" fill="url(#jnPaper)"/>
+
+  <!-- 淡月一轮，留白处的一点暖光 -->
+  <circle cx="512" cy="82" r="30" fill="#f7f1e2" opacity=".7"/>
+  <circle cx="512" cy="82" r="30" fill="none" stroke="#d8c9a8" stroke-width="1" opacity=".5"/>
+
+  <!-- 远山两层，水墨晕开 -->
+  <path d="M0 156 C 70 112 130 146 196 122 C 262 98 322 142 392 118 C 464 93 540 132 640 106 L640 242 L0 242 Z"
+        fill="url(#jnHill)" opacity=".55" filter="url(#jnBlur)"/>
+  <path d="M0 202 C 76 172 136 192 204 178 C 254 168 306 188 356 198 L356 250 L0 250 Z"
+        fill="#93aca5" opacity=".22" filter="url(#jnBlur)"/>
+  <!-- 山腰云雾 -->
+  <ellipse cx="270" cy="212" rx="290" ry="34" fill="url(#jnMist)" opacity=".9"/>
+  <ellipse cx="520" cy="228" rx="200" ry="26" fill="url(#jnMist)" opacity=".8"/>
+  <ellipse cx="120" cy="232" rx="180" ry="22" fill="url(#jnMist)" opacity=".65"/>
+
+  <!-- 远处山寺塔影 -->
+  <g opacity=".42" fill="#677f79">
+    <path d="M566 135 h4 v13 h-4 z"/>
+    <path d="M558 137 h20 l-10 -8 z"/>
+    <path d="M560 146 h16 l-8 -6 z"/>
+    <path d="M561 153 h14 l-7 -5 z"/>
+    <rect x="566" y="153" width="4" height="16"/>
+  </g>
+
+  <!-- 飞鸟数点 -->
+  <g fill="none" stroke="#4f6560" stroke-width="1.4" stroke-linecap="round" opacity=".65">
+    <path d="M176 86 q 7 -6 14 0 q 7 -6 14 0"/>
+    <path d="M214 72 q 5 -4 10 0 q 5 -4 10 0"/>
+    <path d="M148 102 q 4 -3 8 0 q 4 -3 8 0"/>
+    <path d="M248 96 q 4 -3 8 0 q 4 -3 8 0"/>
+  </g>
+
+  <!-- 水乡民居（白墙黛瓦 + 马头墙） -->
+  <g id="jnTown">
+    <!-- 后排较淡的屋子 -->
+    <g opacity=".7">
+      <rect x="566" y="242" width="54" height="46" fill="url(#jnWall)" stroke="#8a9994" stroke-width=".8"/>
+      <path d="M560 242 L593 220 L626 242 Z" fill="url(#jnRoof)"/>
+      <rect x="582" y="256" width="9" height="12" fill="#61736e" opacity=".55"/>
+    </g>
+    <!-- 左侧小屋 -->
+    <g opacity=".82">
+      <rect x="118" y="244" width="62" height="46" fill="url(#jnWall)" stroke="#8a9994" stroke-width=".8"/>
+      <path d="M110 244 L149 222 L188 244 Z" fill="url(#jnRoof)"/>
+      <path d="M110 244 q 8 -2 13 0 M136 232 q 12 2 26 0 M171 240 q 8 -2 17 0" fill="none" stroke="#2f3a38" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="142" y="258" width="11" height="16" fill="#50625e" opacity=".55"/>
+      <path d="M148 258 v16 M142 266 h11" stroke="#e9eee8" stroke-width=".8" opacity=".7"/>
+    </g>
+    <!-- 中间主屋：两层马头墙 -->
+    <g>
+      <rect x="424" y="228" width="94" height="62" fill="url(#jnWall)" stroke="#879690" stroke-width="1"/>
+      <path d="M416 230 L443 202 L471 230 Z" fill="url(#jnRoof)"/>
+      <path d="M438 230 L471 196 L504 230 Z" fill="url(#jnRoof)"/>
+      <path d="M486 230 L514 206 L542 230 Z" fill="url(#jnRoof)"/>
+      <path d="M416 230 q 9 -3 15 0 M452 208 q 11 3 24 0 M489 228 q 10 -2 20 0 M518 220 q 8 -2 18 0" fill="none" stroke="#2f3a38" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- 马头墙翘角 -->
+      <path d="M438 230 l -6 -7 M471 196 l 0 -8 M504 230 l 6 -7" stroke="#3d4a47" stroke-width="2" stroke-linecap="round"/>
+      <!-- 窗棂与木门 -->
+      <rect x="442" y="244" width="13" height="15" fill="#5b6f6a" opacity=".5"/>
+      <path d="M448.5 244 v15 M442 251.5 h13" stroke="#f3f5ef" stroke-width=".8" opacity=".75"/>
+      <rect x="480" y="244" width="13" height="15" fill="#5b6f6a" opacity=".5"/>
+      <path d="M486.5 244 v15 M480 251.5 h13" stroke="#f3f5ef" stroke-width=".8" opacity=".75"/>
+      <rect x="446" y="268" width="17" height="22" fill="#6c817b" opacity=".6"/>
+      <path d="M454.5 268 v22" stroke="#eef1eb" stroke-width=".9" opacity=".7"/>
+      <!-- 墙根水渍 -->
+      <path d="M424 284 q 23 -3 47 0 q 24 3 47 0" fill="none" stroke="#7e918b" stroke-width="1.4" opacity=".35"/>
+    </g>
+    <!-- 右侧邻屋 -->
+    <g>
+      <rect x="536" y="238" width="72" height="50" fill="url(#jnWall)" stroke="#879690" stroke-width=".9"/>
+      <path d="M530 238 L548 214 L572 238 Z" fill="url(#jnRoof)"/>
+      <path d="M560 238 L589 208 L618 238 Z" fill="url(#jnRoof)"/>
+      <path d="M530 238 q 8 -2 15 0 M566 220 q 11 3 22 0 M602 232 q 8 -2 16 0" fill="none" stroke="#2f3a38" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M548 214 l 0 -7 M589 208 l 0 -7" stroke="#3d4a47" stroke-width="1.8" stroke-linecap="round"/>
+      <rect x="560" y="252" width="12" height="14" fill="#5b6f6a" opacity=".45"/>
+      <rect x="586" y="254" width="14" height="19" fill="#6c817b" opacity=".55"/>
+    </g>
+  </g>
+
+  <!-- 水面 -->
+  <rect x="0" y="288" width="640" height="132" fill="url(#jnWater)"/>
+  <!-- 倒影：民居与桥（镜像压淡） -->
+  <use href="#jnTown" transform="matrix(1 0 0 -1 0 576)" opacity=".14"/>
+  <ellipse cx="340" cy="300" rx="300" ry="18" fill="url(#jnMist)" opacity=".55"/>
+
+  <!-- 石拱桥 -->
+  <g id="jnBridge">
+    <path d="M186 300 Q 305 214 424 300 L386 300 Q 305 246 224 300 Z" fill="#cdd8d2" stroke="#58726c" stroke-width="1.5"/>
+    <path d="M196 292 q 22 -14 44 -24 M246 260 q 24 -12 49 -16 M314 244 q 25 4 49 16 M372 262 q 22 10 42 24"
+          fill="none" stroke="#7d958f" stroke-width="1" opacity=".7"/>
+    <!-- 桥栏与石柱 -->
+    <path d="M200 282 Q 305 202 410 282" fill="none" stroke="#5c7670" stroke-width="2" stroke-linecap="round"/>
+    <g stroke="#5c7670" stroke-width="1.6" stroke-linecap="round">
+      <path d="M218 277 v-9"/><path d="M255 258 v-9"/><path d="M305 244 v-9"/>
+      <path d="M355 258 v-9"/><path d="M392 277 v-9"/>
+    </g>
+    <!-- 桥洞与水影 -->
+    <path d="M228 300 Q 305 250 382 300" fill="none" stroke="#7a938d" stroke-width="1.2" opacity=".65"/>
+  </g>
+  <use href="#jnBridge" transform="matrix(1 0 0 -1 0 596)" opacity=".18"/>
+
+  <!-- 水纹与涟漪 -->
+  <g fill="none" stroke="#6e8c85" stroke-linecap="round">
+    <path d="M40 316 q 26 -4 52 0 t 52 0" stroke-width="1.2" opacity=".28"/>
+    <path d="M176 334 q 22 -4 44 0 t 44 0" stroke-width="1.1" opacity=".24"/>
+    <path d="M398 320 q 24 -4 48 0 t 48 0" stroke-width="1.2" opacity=".28"/>
+    <path d="M500 346 q 20 -3 40 0 t 40 0" stroke-width="1.1" opacity=".22"/>
+    <path d="M76 368 q 28 -5 56 0 t 56 0" stroke-width="1.1" opacity=".2"/>
+    <path d="M260 384 q 24 -4 48 0 t 48 0" stroke-width="1" opacity=".18"/>
+    <path d="M420 378 q 26 -4 52 0 t 52 0" stroke-width="1.1" opacity=".2"/>
+    <ellipse cx="352" cy="362" rx="48" ry="7" opacity=".22"/>
+    <ellipse cx="352" cy="362" rx="26" ry="4" opacity=".18"/>
+    <path d="M270 306 q 30 8 60 0" stroke-width="1" opacity=".25"/>
+  </g>
+
+  <!-- 乌篷船与撑篙人 -->
+  <g>
+    <path d="M286 352 Q 326 366 374 350 Q 364 362 346 365 L306 365 Q 292 362 286 352 Z" fill="#3c4d49"/>
+    <path d="M306 350 Q 330 338 352 349" fill="none" stroke="#2f3d3a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M318 350 q 10 -14 24 0" fill="#51635e" stroke="#2f3d3a" stroke-width="1.2"/>
+    <!-- 撑篙人 -->
+    <circle cx="344" cy="323" r="3.2" fill="#3a4a46"/>
+    <path d="M333 322 L355 322 L344 311 Z" fill="#3d4c48"/>
+    <path d="M340 327 q 5 8 2 20" fill="none" stroke="#3d4c48" stroke-width="3" stroke-linecap="round"/>
+    <path d="M352 318 L378 362" stroke="#4d605b" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M300 365 q 38 6 76 -2" fill="none" stroke="#708a84" stroke-width="1" opacity=".45"/>
+  </g>
+
+  <!-- 左岸垂柳 -->
+  <g>
+    <path d="M56 304 C 66 256 58 206 78 164 C 84 152 94 142 102 136"
+          fill="none" stroke="#465d57" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M74 176 C 96 164 122 160 144 146" fill="none" stroke="#4f6761" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M76 190 C 102 184 134 188 160 178" fill="none" stroke="#4f6761" stroke-width="2" stroke-linecap="round"/>
+    <path d="M80 154 C 62 142 46 138 30 140" fill="none" stroke="#4f6761" stroke-width="2" stroke-linecap="round"/>
+    <g fill="none" stroke="#6d8d83" stroke-linecap="round" opacity=".8">
+      <!-- 垂枝 -->
+      <path d="M146 146 q 14 28 10 62" stroke-width="1.2"/>
+      <path d="M158 178 q 14 30 8 58" stroke-width="1.2"/>
+      <path d="M130 165 q 8 30 2 58" stroke-width="1.1"/>
+      <path d="M112 172 q 4 30 -2 54" stroke-width="1"/>
+      <path d="M96 160 q 2 30 -6 58" stroke-width="1.1"/>
+      <path d="M76 154 q -4 30 -12 52" stroke-width="1.1"/>
+      <path d="M58 146 q -8 26 -18 44" stroke-width="1"/>
+      <path d="M38 140 q -6 22 -14 36" stroke-width="1"/>
+      <path d="M170 188 q 10 24 6 44" stroke-width="1"/>
+    </g>
+    <!-- 柳叶点簇 -->
+    <g fill="#7d9c92" opacity=".75">
+      <ellipse cx="156" cy="170" rx="2" ry="7" transform="rotate(24 156 170)"/>
+      <ellipse cx="161" cy="188" rx="2" ry="7" transform="rotate(26 161 188)"/>
+      <ellipse cx="163" cy="206" rx="1.8" ry="6" transform="rotate(24 163 206)"/>
+      <ellipse cx="150" cy="180" rx="1.8" ry="6" transform="rotate(20 150 180)"/>
+      <ellipse cx="142" cy="198" rx="1.8" ry="6" transform="rotate(18 142 198)"/>
+      <ellipse cx="132" cy="212" rx="1.6" ry="6" transform="rotate(16 132 212)"/>
+      <ellipse cx="122" cy="188" rx="1.8" ry="6" transform="rotate(16 122 188)"/>
+      <ellipse cx="116" cy="206" rx="1.6" ry="5.5" transform="rotate(14 116 206)"/>
+      <ellipse cx="104" cy="192" rx="1.8" ry="6" transform="rotate(14 104 192)"/>
+      <ellipse cx="98" cy="212" rx="1.6" ry="5.5" transform="rotate(12 98 212)"/>
+      <ellipse cx="86" cy="196" rx="1.7" ry="6" transform="rotate(8 86 196)"/>
+      <ellipse cx="72" cy="190" rx="1.7" ry="6" transform="rotate(4 72 190)"/>
+      <ellipse cx="66" cy="208" rx="1.5" ry="5" transform="rotate(4 66 208)"/>
+      <ellipse cx="58" cy="178" rx="1.7" ry="6" transform="rotate(-4 58 178)"/>
+      <ellipse cx="44" cy="170" rx="1.6" ry="5.5" transform="rotate(-10 44 170)"/>
+      <ellipse cx="34" cy="156" rx="1.5" ry="5" transform="rotate(-14 34 156)"/>
+      <ellipse cx="176" cy="204" rx="1.6" ry="5.5" transform="rotate(20 176 204)"/>
+    </g>
+    <path d="M52 308 q 12 -5 24 0" fill="none" stroke="#5f7a74" stroke-width="1.2" opacity=".4"/>
+  </g>
+
+  <!-- 烟雨斜丝 -->
+  <g stroke="#5f827d" stroke-linecap="round" opacity=".26">
+    <path d="M42 52 l -16 32" stroke-width="1.2"/>
+    <path d="M96 36 l -20 40" stroke-width="1"/>
+    <path d="M138 46 l -14 28" stroke-width="1"/>
+    <path d="M228 34 l -18 36" stroke-width="1.1"/>
+    <path d="M296 44 l -14 28" stroke-width="1"/>
+    <path d="M352 58 l -16 32" stroke-width="1"/>
+    <path d="M404 42 l -14 28" stroke-width="1"/>
+    <path d="M448 70 l -16 32" stroke-width="1.1"/>
+    <path d="M502 54 l -12 24" stroke-width="1"/>
+    <path d="M556 66 l -16 32" stroke-width="1"/>
+    <path d="M606 52 l -12 24" stroke-width="1"/>
+    <path d="M196 116 l -12 24" stroke-width="1"/>
+    <path d="M318 122 l -14 28" stroke-width="1"/>
+    <path d="M472 132 l -12 24" stroke-width="1"/>
+    <path d="M424 178 l -10 20" stroke-width="1"/>
+  </g>
+
+  <!-- 前景淡墨与留白 -->
+  <ellipse cx="590" cy="398" rx="150" ry="24" fill="url(#jnMist)" opacity=".5"/>
+  <path d="M0 390 q 80 -12 162 -4 q 86 8 168 0 q 86 -8 168 0 q 70 6 142 -2 L640 420 L0 420 Z"
+        fill="#c6d4ce" opacity=".22"/>
+
+  <!-- 朱砂闲章 -->
+  <g>
+    <rect x="568" y="350" width="40" height="40" rx="3" fill="#a04a3e" opacity=".92"/>
+    <rect x="572" y="354" width="32" height="32" rx="1.5" fill="none" stroke="#f8f1e4" stroke-width="1" opacity=".8"/>
+    <text x="588" y="369" text-anchor="middle" font-family="Songti SC, STSong, SimSun, serif" font-size="14" font-weight="700" fill="#fbf4e9">烟</text>
+    <text x="588" y="385" text-anchor="middle" font-family="Songti SC, STSong, SimSun, serif" font-size="14" font-weight="700" fill="#fbf4e9">雨</text>
+  </g>
+
+  <!-- 画心细框 -->
+  <rect x="14" y="14" width="612" height="392" fill="none" stroke="#bccbc4" stroke-width="1" opacity=".55"/>
+</svg>

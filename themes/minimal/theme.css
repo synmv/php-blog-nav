@@ -1,0 +1,102 @@
+/* 简约靛蓝动效：克制淡入 + 下划线 */
+:root { --reveal-y: 6px; --reveal-dur: .4s; }
+.main-nav a { position: relative; }
+.main-nav a::after {
+  content: ""; position: absolute; left: 10px; right: 10px; bottom: 4px; height: 2px;
+  background: var(--green); transform: scaleX(0); transform-origin: left;
+  transition: transform .3s ease;
+}
+.main-nav a:hover::after, .main-nav a.active::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .main-nav a::after { transition: none; }
+}
+
+/* 简约 UI 美化 */
+.post-card, .nav-card, .widget { border-radius: 10px; box-shadow: none; }
+.post-card:hover, .nav-card:hover { transform: translateY(-2px); }
+
+/* ==========================================================
+   UI 美化与动效增强（2026-12-15）：靛蓝流光 / 顶部细线 / 轻盈位移
+   ========================================================== */
+
+/* 页眉渐变缓慢呼吸 */
+.site-header {
+  background-size: 180% 180%;
+  animation: minHeaderDrift 18s ease-in-out infinite alternate;
+}
+@keyframes minHeaderDrift {
+  from { background-position: 0% 35%; }
+  to { background-position: 100% 65%; }
+}
+
+/* 页面标题：短靛蓝光条，悬停时延展 */
+.page-title { position: relative; border-bottom: 0; padding-bottom: 12px; }
+.page-title::after {
+  content: ''; position: absolute; left: 0; bottom: 0; width: 46px; height: 3px;
+  border-radius: 3px; background: linear-gradient(90deg, var(--green), var(--green2));
+  transition: width .35s cubic-bezier(.22, 1, .36, 1);
+}
+@media (hover: hover) {
+  .page-title:hover::after { width: 96px; }
+}
+
+/* 卡片顶部靛蓝细线：悬停时自左铺开 */
+.post-card::after, .nav-card::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--green2));
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1); pointer-events: none;
+}
+.main-nav a.active { transition: box-shadow .25s ease; }
+@media (hover: hover) {
+  .post-card:hover::after, .nav-card:hover::after { transform: scaleX(1); }
+  .main-nav a.active { box-shadow: 0 4px 12px rgba(79, 70, 229, .22); }
+  .btn-primary:hover, button[type="submit"]:hover, .btn-ghost:hover {
+    transform: translateY(-1px); box-shadow: 0 6px 16px rgba(79, 70, 229, .22);
+  }
+  .card-widget:hover { box-shadow: 0 8px 24px rgba(24, 26, 34, .08); }
+}
+.card-widget { transition: box-shadow .25s ease; }
+
+/* 正文链接：靛蓝下划线自左向右生长 */
+.article-content a {
+  text-decoration: none;
+  background-image: linear-gradient(var(--green), var(--green));
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1.5px;
+  transition: background-size .28s ease, color .2s ease;
+}
+.article-content a:hover { background-size: 100% 1.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header { animation: none; }
+  .page-title::after, .post-card::after, .nav-card::after,
+  .article-content a, .card-widget, .main-nav a.active { transition: none; }
+  .post-card:hover::after, .nav-card:hover::after { transform: none; }
+}
+
+/* ==========================================================
+   动效批次 A（2026-12-15 晚）：字距收拢入场 / 箭头微移 / 细进度线
+   ========================================================== */
+
+/* 顶部阅读进度：一条极细的靛蓝线 */
+.read-progress {
+  height: 2px; border-radius: 0 2px 2px 0;
+  background: var(--green);
+  box-shadow: none;
+}
+
+/* 标题入场：滚入视口时字距从略宽收到正常，克制有编辑感 */
+@keyframes minTitleIn { from { letter-spacing: .06em; } }
+.min-title-in { animation: minTitleIn .6s cubic-bezier(.22, 1, .36, 1) both; }
+
+/* 卡片「阅读全文 →」悬停时整段轻移 4px */
+.read-more { transition: padding-left .25s cubic-bezier(.22, 1, .36, 1), color .2s ease; }
+@media (hover: hover) {
+  .post-card:hover .read-more, .read-more:hover { padding-left: 4px; color: var(--green); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .min-title-in { animation: none; }
+  .read-more { transition: none; }
+  .post-card:hover .read-more, .read-more:hover { padding-left: 0; }
+}

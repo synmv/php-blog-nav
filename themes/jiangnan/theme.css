@@ -1,0 +1,1527 @@
+/* ==========================================================
+   烟雨江南 · 装饰层
+   留白、烟雨、江南水乡与宣纸质感：
+   - 颜色全部来自 tokens.css（低饱和墨色 + 淡青灰 + 朱砂点睛）
+   - 只做风格性覆盖，不改结构、不碰功能；手机端沿用骨架的
+     3×2 导航网格与搜索自动展开规则
+   ========================================================== */
+
+::selection { background: var(--green); color: var(--on-accent); }
+html { scrollbar-color: var(--line) transparent; }
+
+/* 跳转正文：键盘聚焦时显形，平时隐藏，避免首个 Tab 落在不可见链接上 */
+.jn-theme .sr-only:focus,
+.jn-theme .sr-only:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 8px 14px;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background: var(--paper2);
+  color: var(--green);
+  border: 1px solid var(--green2);
+  border-radius: 2px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: none;
+  box-shadow: var(--jn-card-shadow-hover);
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.8;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--paper);
+  color: var(--ink);
+  /* 宣纸：两团极淡的青灰水渍 + 细密纸纤维 */
+  background-image:
+    radial-gradient(1100px 560px at 8% -6%, var(--jn-wash-a), transparent 62%),
+    radial-gradient(900px 520px at 102% 10%, var(--jn-wash-b), transparent 60%),
+    repeating-linear-gradient(0deg, transparent 0 7px, var(--jn-fiber) 7px 8px),
+    repeating-linear-gradient(90deg, transparent 0 9px, var(--jn-fiber) 9px 10px);
+}
+
+/* ==========================================================
+   字体层级（与水墨气质配套，全部使用系统字体，离线可用）
+   - 标题「宋体为骨」：站名、栏目标题、文章标题、卡片/侧栏标题统一 --font-display
+   - 正文「宋体为文」：文章、卡片摘要、评论、提示用 --font-body
+   - 题签「楷体为韵」：眉题、副题、竖排诗句、引文、页脚题记用 --font-kai
+   - 辅助「黑体为用」：导航、元信息、标签、表单、按钮统一 --font-ui
+   - 数字「Georgia 为记」：统计、编号、英文小签、时间统一 --font-num
+   ========================================================== */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .05em;
+}
+h1, h2 { font-weight: 600; }
+
+button, input, select, textarea { font-family: var(--font-ui); }
+.jn-header .main-nav a,
+.jn-header .search-form input,
+.jn-header .base-theme-switch select {
+  font-family: var(--font-ui);
+}
+
+/* ==========================================================
+   一、页眉：烟雨水墨横幅
+   ========================================================== */
+.jn-header {
+  background: var(--hero-grad);
+  border-bottom: 0;
+}
+
+.jn-hero-wrap {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--hero-grad);
+  border-bottom: 1px solid var(--line);
+}
+
+/* 左上角一点朱砂水痕，像画上的闲印；极慢地晕开又收拢 */
+.jn-hero-wrap::before {
+  content: '';
+  position: absolute;
+  left: -70px;
+  top: -130px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 55% 55%, var(--jn-seal-wash), transparent 68%);
+  transform-origin: 55% 55%;
+  animation: jnWash 22s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 云雾透光：极淡的一团天光在雾里缓慢游移，压在文字层之下 */
+.jn-hero-wrap::after {
+  content: '';
+  position: absolute;
+  top: -24%;
+  bottom: -24%;
+  left: -12%;
+  width: 58%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, var(--jn-mist-a), transparent 68%);
+  filter: blur(18px);
+  opacity: .5;
+  animation: jnSheen 30s ease-in-out infinite alternate;
+}
+
+/* 烟雾与雨丝层（仅装饰，全部裁在 hero-wrap 内，避免撑宽页面） */
+.jn-sky {
+  position: absolute;
+  top: -10%;
+  right: -4%;
+  bottom: -10%;
+  left: -4%;
+  z-index: 0;
+  pointer-events: none;
+}
+.jn-mist {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(36px);
+  opacity: .95;
+}
+.jn-mist--a {
+  width: 54%;
+  height: 96%;
+  left: -8%;
+  top: -34%;
+  background: radial-gradient(circle at 50% 50%, var(--jn-mist-a), transparent 68%);
+  animation: jnMistA 26s ease-in-out infinite alternate;
+}
+.jn-mist--b {
+  width: 46%;
+  height: 90%;
+  right: -6%;
+  top: -14%;
+  background: radial-gradient(circle at 50% 50%, var(--jn-mist-b), transparent 70%);
+  animation: jnMistB 34s ease-in-out infinite alternate;
+}
+.jn-mist--c {
+  width: 72%;
+  height: 46%;
+  left: 12%;
+  bottom: -28%;
+  opacity: .7;
+  background: radial-gradient(ellipse at 50% 50%, var(--jn-mist-a), transparent 70%);
+  animation: jnMistA 30s ease-in-out -8s infinite alternate-reverse;
+}
+.jn-rain {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: .62;
+  background-image:
+    repeating-linear-gradient(102deg, transparent 0 46px, var(--jn-rain) 46px 47px, transparent 47px 120px),
+    repeating-linear-gradient(102deg, transparent 0 86px, var(--jn-rain) 86px 87px, transparent 87px 190px);
+  background-size: 190px 160px, 260px 220px;
+  animation: jnRainDrift 16s ease-in-out infinite alternate;
+}
+
+/* 贴地湿雾：一层更柔的雾带在底部缓慢横移，拉开远山与近水的层次 */
+.jn-sky::after {
+  content: '';
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -6%;
+  height: 46%;
+  z-index: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--jn-mist-b) 24%, var(--jn-mist-a) 50%, var(--jn-mist-b) 76%, transparent 100%);
+  filter: blur(26px);
+  opacity: .5;
+  animation: jnMistBand 38s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* 落雨画布：由主题 assets/theme.js 绘制雨滴下落与近层雨滴的涟漪；
+   颜色取自当前主题令牌（color: var(--green2)），无脚本或减弱动效时自动缺省。 */
+.jn-rain-canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--green2);
+  opacity: .92;
+  pointer-events: none;
+}
+
+/* --- 首页横幅 --- */
+.jn-hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 420px);
+  gap: 40px;
+  align-items: center;
+  padding-top: 56px;
+  padding-bottom: 46px;
+}
+.jn-hero-grid.no-side { grid-template-columns: minmax(0, 1fr); }
+.jn-hero-grid.no-side .cover-text { max-width: 720px; }
+.jn-hero-grid .cover-text { position: relative; min-width: 0; max-width: 660px; }
+
+.jn-header .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-family: var(--font-kai);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: .34em;
+  color: var(--gold);
+  text-transform: none;
+}
+.jn-header .eyebrow::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--jn-seal);
+  opacity: .85;
+}
+
+.jn-header .cover-text h1 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.4vw, 60px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: .14em;
+  color: var(--ink);
+  text-shadow: 0 12px 30px var(--jn-wash-b);
+}
+.jn-header .cover-text .sub {
+  margin: 0 0 16px;
+  font-family: var(--font-kai);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: .22em;
+  color: var(--green);
+}
+.jn-header .cover-text .sub::before,
+.jn-header .cover-text .sub::after {
+  content: '';
+  display: inline-block;
+  width: 26px;
+  height: 1px;
+  background: var(--green2);
+  opacity: .55;
+  vertical-align: middle;
+}
+.jn-header .cover-text .sub::before { margin-right: 12px; }
+.jn-header .cover-text .sub::after { margin-left: 12px; }
+
+.jn-header .cover-text .desc {
+  margin: 0 0 24px;
+  max-width: 520px;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.95;
+  letter-spacing: .015em;
+  color: var(--ink2);
+}
+
+/* 统计：去掉粗分隔条，用细竖线排开 */
+.jn-header .stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-top: 22px;
+  padding-top: 0;
+  border-top: 0;
+}
+.jn-header .stat {
+  padding: 2px 22px;
+  border-left: 1px solid var(--line);
+}
+.jn-header .stat:first-child { padding-left: 0; border-left: 0; }
+.jn-header .stat b {
+  font-family: var(--font-num);
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--green);
+}
+.jn-header .stat span {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--ink2);
+}
+
+/* 右侧：水墨画 + 竖排诗句 */
+.jn-hero-side {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-width: 0;
+}
+.jn-hero-side::before {
+  content: '';
+  position: absolute;
+  right: 4%;
+  top: 8%;
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, var(--jn-wash-a), transparent 70%);
+  filter: blur(18px);
+  z-index: -1;
+  pointer-events: none;
+}
+.jn-cover-art {
+  position: relative;
+  z-index: 1;
+  flex: 0 1 330px;
+  width: 100%;
+  max-width: 330px;
+  padding: 9px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: var(--jn-cover-shadow), var(--jn-cover-shadow-inset);
+  transform: rotate(-.6deg);
+  animation: jnCoverFloat 10s ease-in-out infinite alternate;
+}
+.jn-cover-art::after {
+  content: '';
+  position: absolute;
+  top: 4px; right: 4px; bottom: 4px; left: 4px;
+  border: 1px solid var(--line);
+  opacity: .55;
+  pointer-events: none;
+}
+.jn-cover-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.jn-verse {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  padding: 4px 0 4px 14px;
+  border-left: 1px solid var(--line);
+}
+.jn-verse-text {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-kai);
+  font-size: 15px;
+  line-height: 1.9;
+  letter-spacing: .3em;
+  color: var(--jn-verse);
+}
+.jn-verse-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--jn-seal);
+  color: var(--jn-seal-ink);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: .88;
+}
+
+/* 首屏入场：用独立的 translate 属性，结束后释放，不压住封面浮动 */
+.jn-hero-grid .cover-text > * { animation: jnRise .9s var(--jn-ease) backwards; }
+.jn-hero-grid .cover-text > *:nth-child(1) { animation-delay: .04s; }
+.jn-hero-grid .cover-text > *:nth-child(2) { animation-delay: .12s; }
+.jn-hero-grid .cover-text > *:nth-child(3) { animation-delay: .2s; }
+.jn-hero-grid .cover-text > *:nth-child(4) { animation-delay: .28s; }
+.jn-hero-grid .cover-text > *:nth-child(5) { animation-delay: .36s; }
+.jn-hero-side { animation: jnRise 1s var(--jn-ease) .22s backwards; }
+
+/* --- 内页紧凑页眉 --- */
+.jn-compact {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 36px;
+  padding-bottom: 28px;
+}
+.jn-compact h1 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .12em;
+  color: var(--ink);
+}
+.jn-compact .eyebrow { margin-bottom: 4px; }
+.jn-compact .desc {
+  margin: 0 0 4px;
+  max-width: 440px;
+  font-family: var(--font-kai);
+  font-size: 14px;
+  line-height: 1.8;
+  letter-spacing: .08em;
+  color: var(--ink2);
+  text-align: right;
+}
+
+/* ==========================================================
+   二、导航与工具
+   ========================================================== */
+.jn-header .cover-nav {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+@media (min-width: 901px) {
+  .jn-header .cover-nav { position: relative; z-index: 3; }
+}
+@media (max-width: 900px) {
+  .jn-header .cover-nav {
+    background: var(--jn-nav-bg);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* 导航：去掉药丸底，改为墨线自中间向两侧展开 */
+.jn-header .main-nav a {
+  position: relative;
+  border-color: transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink2);
+  letter-spacing: .08em;
+}
+.jn-header .main-nav a::after {
+  content: '';
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 3px;
+  height: 1.5px;
+  background: var(--green);
+  opacity: .85;
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  transition: transform .34s var(--jn-ease);
+  pointer-events: none;
+}
+.jn-header .main-nav a:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink);
+}
+.jn-header .main-nav a:hover::after,
+.jn-header .main-nav a.active::after { transform: scaleX(1); }
+.jn-header .main-nav a.active {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink);
+  font-weight: 600;
+}
+.jn-header .main-nav .admin-link { color: var(--ink2); font-size: 12px; opacity: .88; }
+
+.jn-header .search-form {
+  border-color: var(--line);
+  background: var(--paper2);
+  border-radius: 3px;
+}
+.jn-header .search-form:focus-within {
+  border-color: var(--green2);
+  box-shadow: 0 0 0 3px var(--jn-focus);
+}
+.jn-header .search-form button { color: var(--green); }
+.jn-header .search-form button:hover { background: var(--pale); color: var(--green2); }
+
+.jn-header .theme-toggle {
+  border-color: var(--line);
+  background: var(--paper2);
+  color: var(--ink2);
+}
+.jn-header .theme-toggle:hover {
+  border-color: var(--green2);
+  color: var(--green);
+  background: var(--pale);
+}
+.jn-header .base-theme-switch select {
+  border-color: var(--line);
+  border-radius: 3px;
+  background: var(--paper2);
+  color: var(--ink2);
+}
+.jn-header .base-theme-switch select:focus {
+  border-color: var(--green2);
+  box-shadow: 0 0 0 3px var(--jn-focus);
+}
+
+/* 手机端紧凑品牌块：把首字方印换成朱砂色 */
+.jn-header .cover-brand-mark {
+  border-radius: 2px;
+  background: var(--jn-seal);
+  color: var(--jn-seal-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.jn-header .cover-brand-link {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+/* ==========================================================
+   三、标题、页面骨架
+   ========================================================== */
+.main-content { padding-top: 40px; }
+
+.page-title {
+  position: relative;
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.page-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--green) 0%, var(--line) 26%, transparent 100%);
+  opacity: .9;
+}
+.page-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: 58px;
+  height: 4px;
+  border-radius: 4px 2px 4px 2px;
+  background: linear-gradient(90deg, var(--green), var(--green2) 70%, transparent);
+  opacity: .9;
+  transform-origin: left center;
+  animation: jnBrushIn .9s var(--jn-ease) backwards;
+}
+
+.sec-head {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.sec-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 64px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), transparent);
+  opacity: .8;
+}
+.sec-head h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 1.4;
+}
+.sec-head h2::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: .86em;
+  margin-right: 10px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--green), var(--green2));
+  vertical-align: -.06em;
+}
+.sec-no {
+  font-family: var(--font-num);
+  font-weight: 400;
+  letter-spacing: .16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+.sec-head .en {
+  color: var(--ink2);
+  font-family: var(--font-num);
+  font-style: italic;
+  letter-spacing: .05em;
+  opacity: .7;
+}
+.article .post-meta { color: var(--ink2); }
+.post-meta {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+
+/* ==========================================================
+   四、卡片、侧栏、精选导航
+   ========================================================== */
+.post-card,
+.nav-card,
+.card-widget,
+.featured-nav,
+.article,
+.comments {
+  border-radius: 2px;
+  border-color: var(--line);
+}
+
+.post-card {
+  background: var(--paper2);
+  box-shadow: var(--jn-card-shadow);
+  transition: transform .4s var(--jn-ease), box-shadow .4s var(--jn-ease), border-color .3s ease;
+}
+.post-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 2;
+  background: linear-gradient(90deg, var(--green), var(--green2) 45%, transparent);
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .post-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--jn-card-shadow-hover);
+    border-color: var(--green2);
+  }
+  .post-card:hover::before { opacity: 1; }
+}
+
+.post-cover { background: var(--card-grad); border-bottom-color: var(--line); }
+.post-cover::before {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .18em;
+  color: var(--ink2);
+  opacity: .55;
+}
+.post-cover::after {
+  background: var(--jn-chip-bg);
+  border-color: var(--line);
+  color: var(--ink2);
+  font-family: var(--font-num);
+  font-weight: 400;
+  letter-spacing: .16em;
+}
+.cover-mark { color: var(--green2); opacity: .5; }
+
+.post-body h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: .05em;
+}
+.post-body h2 a {
+  color: var(--ink);
+  background-image: linear-gradient(var(--green), var(--green));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: color .25s ease, background-size .4s var(--jn-ease);
+}
+.post-body h2 a:hover { color: var(--green); background-size: 100% 1px; }
+.post-body h2 em {
+  font-family: var(--font-num);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--ink2);
+  opacity: .75;
+}
+.post-excerpt {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.85;
+  letter-spacing: .012em;
+  color: var(--ink2);
+}
+.read-more {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .08em;
+  border-top-color: var(--line);
+  color: var(--green);
+  transition: padding-left .3s var(--jn-ease), color .25s ease, letter-spacing .3s ease;
+}
+@media (hover: hover) {
+  .post-card:hover .read-more { padding-left: 5px; letter-spacing: .12em; color: var(--green); }
+}
+
+/* 网址卡片 */
+.nav-card {
+  background: var(--paper2);
+  box-shadow: var(--jn-card-shadow);
+  transition: transform .35s var(--jn-ease), box-shadow .35s var(--jn-ease), border-color .3s ease;
+}
+.nav-card::before { background: linear-gradient(180deg, var(--green2), var(--green)); opacity: .6; }
+@media (hover: hover) {
+  .nav-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--jn-card-shadow-hover);
+    border-color: var(--green2);
+  }
+}
+.nav-info strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.nav-info span {
+  font-family: var(--font-ui);
+  line-height: 1.65;
+}
+.nav-grid { gap: 16px; }
+
+/* 精选导航（首页） */
+.featured-nav { background: var(--paper2); box-shadow: var(--jn-card-shadow); }
+.featured-head { border-bottom: 1px solid var(--line); }
+.featured-head h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 1.45;
+}
+.featured-head h2 small {
+  font-family: var(--font-num);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--ink2);
+  opacity: .7;
+}
+.featured-group h3 {
+  font-family: var(--font-kai);
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: var(--gold);
+}
+.featured-link {
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--ink2);
+  border-radius: 2px;
+  transition: border-color .25s ease, background .25s ease, color .25s ease;
+}
+.featured-link:hover { border-color: var(--green2); background: var(--pale); color: var(--green); }
+
+/* 侧栏 */
+.card-widget { background: var(--paper2); box-shadow: var(--jn-card-shadow); }
+.card-widget h3 {
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .14em;
+  color: var(--green);
+}
+.card-widget h3::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--jn-seal);
+  vertical-align: .16em;
+  opacity: .8;
+}
+.cat-list a {
+  border-left-color: var(--line);
+  color: var(--ink2);
+  transition: border-color .25s ease, color .25s ease, background .25s ease;
+}
+.cat-list a:hover {
+  border-left-color: var(--green);
+  color: var(--green);
+  background: linear-gradient(90deg, var(--pale), transparent);
+}
+.cat-list span { font-variant-numeric: tabular-nums; }
+.tip {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.8;
+  letter-spacing: .01em;
+  border-left: 2px solid var(--green2);
+  border-radius: 0 2px 2px 0;
+  background: var(--pale);
+}
+.tag-cloud a {
+  font-family: var(--font-ui);
+  letter-spacing: .04em;
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink2);
+  border-radius: 2px;
+  transition: border-color .25s ease, background .25s ease, color .25s ease, transform .25s ease;
+}
+@media (hover: hover) {
+  .tag-cloud a:hover {
+    border-color: var(--green);
+    background: var(--green);
+    color: var(--on-accent);
+    transform: translateY(-1px);
+  }
+}
+.hot-list li {
+  padding: 7px 0;
+  font-family: var(--font-body);
+  line-height: 1.7;
+  border-bottom: 1px dashed var(--line);
+}
+.hot-list li:last-child { border-bottom: 0; }
+.hot-list li::marker { color: var(--green2); }
+.side-links a {
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--ink2);
+  border-radius: 2px;
+  transition: border-color .25s ease, background .25s ease, color .25s ease;
+}
+.side-links a:hover { border-color: var(--green2); background: var(--pale); color: var(--green); }
+
+/* ==========================================================
+   五、文章正文：书卷气的阅读区
+   ========================================================== */
+.article {
+  background: var(--paper2);
+  box-shadow: var(--jn-card-shadow);
+  padding: 32px 36px;
+}
+
+.article-content {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: .015em;
+  color: var(--ink);
+}
+.article-content p { margin: .95em 0; }
+.article-content > p:first-of-type::first-letter {
+  float: left;
+  margin: .08em .16em 0 0;
+  font-family: var(--font-display);
+  font-size: 2.15em;
+  font-weight: 600;
+  line-height: .98;
+  color: var(--green);
+}
+
+/* 强调文字：加粗回到宋体标题字，斜体不用机械倾斜，改为楷体点染 */
+.article-content strong,
+.article-content b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .025em;
+  color: var(--ink);
+}
+.article-content em,
+.article-content i {
+  font-family: var(--font-kai);
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--green);
+}
+.article-content strong em,
+.article-content em strong,
+.article-content b i,
+.article-content i b {
+  font-family: var(--font-kai);
+  font-weight: 600;
+  color: var(--green);
+}
+
+.article-content h2 {
+  position: relative;
+  margin: 1.7em 0 .75em;
+  padding-bottom: .4em;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 1.32em;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: .05em;
+  color: var(--ink);
+}
+.article-content h2::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: .82em;
+  margin-right: 10px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--green), var(--green2));
+  vertical-align: -.04em;
+}
+.article-content h3 {
+  margin: 1.4em 0 .6em;
+  font-family: var(--font-display);
+  font-size: 1.14em;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .05em;
+  color: var(--green);
+}
+.article-content a {
+  color: var(--green);
+  background-image: linear-gradient(var(--green2), var(--green2));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size .3s ease, color .2s ease;
+}
+.article-content a:hover { background-size: 100% 1px; color: var(--green2); }
+
+.article-content blockquote {
+  margin: 1.4em 0;
+  padding: 14px 18px;
+  border-left: 2px solid var(--green2);
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(90deg, var(--pale), transparent 82%);
+  font-family: var(--font-kai);
+  font-size: 1.06em;
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: .04em;
+  color: var(--ink2);
+}
+
+/* 代码：等宽字回归工具属性，不再跟随正文宋体 / 楷体 */
+.article-content code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--pale);
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: .85em;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+}
+.article-content pre {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.75;
+  letter-spacing: 0;
+  box-shadow: inset 3px 0 0 var(--green);
+}
+.article-content pre code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
+.article-content img { border-radius: 2px; }
+.article-content figure img { box-shadow: var(--jn-card-shadow); }
+.article-content figcaption {
+  color: var(--ink2);
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  letter-spacing: .03em;
+}
+
+.article-content table {
+  width: 100%;
+  margin: 1.3em 0;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+.article-content th,
+.article-content td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; }
+.article-content th {
+  background: var(--pale);
+  color: var(--green);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+.article-tags { margin-top: 24px; }
+.article-tags a {
+  font-family: var(--font-ui);
+  letter-spacing: .04em;
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--ink2);
+  border-radius: 2px;
+  transition: border-color .25s ease, background .25s ease, color .25s ease;
+}
+.article-tags a:hover { border-color: var(--green2); background: var(--pale); color: var(--green); }
+
+/* 文章目录卡片（main.js 自动注入的 .post-toc）：桌面左轨与手机内联都按侧栏卡片呈现 */
+.post-toc {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper2);
+  box-shadow: var(--jn-card-shadow);
+}
+.post-toc h3 {
+  display: flex;
+  align-items: center;
+  margin: 0 0 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .14em;
+  color: var(--green);
+  text-transform: none;
+}
+.post-toc h3::before {
+  content: '';
+  flex: none;
+  width: 4px;
+  height: 4px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--jn-seal);
+  opacity: .8;
+}
+.post-toc a {
+  border-radius: 2px;
+  font-family: var(--font-body);
+  letter-spacing: .02em;
+}
+.post-toc a:hover,
+.post-toc a.is-active { border-left-color: var(--green); background: var(--pale); color: var(--green); }
+
+/* 文末闲章（theme.js 注入） */
+.jn-colophon {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 26px;
+  pointer-events: none;
+}
+.jn-colophon-line {
+  width: min(160px, 42%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+.jn-seal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  min-height: 46px;
+  padding: 4px 0;
+  border-radius: 3px;
+  background: var(--jn-seal);
+  color: var(--jn-seal-ink);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.14;
+  box-shadow: inset 0 0 0 2px var(--jn-seal), inset 0 0 0 3px var(--jn-seal-ink);
+  opacity: 0;
+  transform: rotate(-6deg) scale(1.3);
+  transition: opacity .3s ease, transform .45s cubic-bezier(.34, 1.4, .64, 1);
+}
+.jn-seal i { display: block; font-style: normal; }
+.jn-seal.is-in { opacity: .9; transform: rotate(-3deg) scale(1); }
+
+/* 评论与表单 */
+.comments { background: var(--paper2); box-shadow: var(--jn-card-shadow); }
+.comments h3 {
+  border-bottom-color: var(--line);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .08em;
+  color: var(--ink);
+}
+.comment {
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--green2);
+  border-radius: 0 2px 2px 0;
+  background: var(--paper);
+  transition: border-color .25s ease, background .25s ease;
+}
+.comment:hover { border-left-color: var(--green); }
+.comment-head strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .05em;
+}
+.comment-head span {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+.comment p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.9;
+  letter-spacing: .012em;
+}
+.comment-form { border-top-color: var(--line); }
+
+input, textarea, select { border-radius: 2px; }
+input:focus, textarea:focus, select:focus {
+  border-color: var(--green2);
+  box-shadow: 0 0 0 3px var(--jn-focus);
+}
+button, .btn-primary, .btn-ghost { border-radius: 2px; letter-spacing: .04em; }
+
+.pagination { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+.pagination a {
+  border-color: var(--line);
+  background: var(--paper2);
+  color: var(--ink2);
+  border-radius: 2px;
+  transition: border-color .25s ease, background .25s ease, color .25s ease;
+}
+.pagination a:hover { border-color: var(--green2); background: var(--pale); color: var(--green); }
+.pagination a.current,
+.pagination a.current:hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--on-accent);
+}
+
+/* 返回顶部：纸面圆钮，悬停晕开为黛青 */
+.back-to-top {
+  border-color: var(--green2);
+  background: var(--paper2);
+  color: var(--green);
+  box-shadow: var(--jn-card-shadow-hover);
+}
+.back-to-top:hover {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--on-accent);
+  box-shadow: var(--jn-card-shadow-hover);
+}
+
+/* 其它内页通用块（归档 / 说说 / 友链申请） */
+.az-archive-group, .az-moment, .az-friend-apply, .az-index-card, .post-toc-inline {
+  border-radius: 2px;
+  border-color: var(--line);
+  box-shadow: var(--jn-card-shadow);
+}
+.az-archive-group h3, .az-index-card strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: .05em;
+}
+.az-archive-list time {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+.az-moment-body {
+  font-family: var(--font-body);
+  line-height: 1.9;
+  letter-spacing: .012em;
+}
+.az-index-card span, .az-archive-cat { color: var(--green); }
+.az-archive-list a:hover { color: var(--green); }
+.nav-cats, .nav-group h2 { border-radius: 2px; }
+.nav-group h2 { border-bottom: 1px solid var(--line); }
+.nav-group h2 small {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--ink2);
+}
+.nav-cats-title { font-family: var(--font-ui); letter-spacing: .16em; }
+.nav-cats a { border-radius: 2px; }
+.nav-cats a:hover, .nav-cats a.active { background: var(--pale); color: var(--green); }
+
+/* ==========================================================
+   六、页脚：页脚题记 + 朱砂闲章
+   ========================================================== */
+.jn-footer {
+  position: relative;
+  padding: 30px 0 38px;
+  overflow: hidden;
+  color: var(--ink2);
+}
+.jn-footer::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--green2) 20%, var(--line) 58%, transparent);
+  opacity: .85;
+}
+.jn-footer .jn-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.jn-footer-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.jn-footer-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 36px;
+  flex: none;
+  padding: 3px 0;
+  border-radius: 2px;
+  background: var(--jn-seal);
+  color: var(--jn-seal-ink);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: .02em;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  box-shadow: inset 0 0 0 1px var(--jn-seal-ink);
+  opacity: .92;
+}
+.jn-footer-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.jn-footer-text strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  color: var(--ink);
+}
+.jn-footer-text span {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  color: var(--ink2);
+  font-size: 12px;
+}
+.jn-footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  /* 右下角固定返回顶部按钮的让位（margin 使外框整体左移，按钮不压页脚任何盒子） */
+  margin-right: 64px;
+  text-align: right;
+  font-family: var(--font-ui);
+  font-size: 12px;
+}
+.jn-footer-note {
+  font-family: var(--font-kai);
+  letter-spacing: .14em;
+  color: var(--gold);
+}
+
+/* 阅读进度条：青墨到留白的一条细线 */
+.read-progress {
+  height: 2px;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(90deg, var(--green2), var(--green) 70%, var(--gold));
+  box-shadow: none;
+}
+
+/* 滚动浮现：更柔和的位移与时长 */
+:root { --reveal-y: 10px; --reveal-dur: .7s; }
+
+/* ==========================================================
+   七、动画关键帧
+   ========================================================== */
+@keyframes jnMistA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(38px, 18px, 0) scale(1.08); }
+}
+@keyframes jnMistB {
+  from { transform: translate3d(0, 0, 0) scale(1.04); }
+  to { transform: translate3d(-42px, -12px, 0) scale(.96); }
+}
+@keyframes jnRainDrift {
+  from { transform: translate3d(0, -14px, 0); }
+  to { transform: translate3d(-22px, 40px, 0); }
+}
+@keyframes jnMistBand {
+  from { transform: translate3d(-5%, 0, 0); }
+  to { transform: translate3d(5%, 0, 0); }
+}
+@keyframes jnWash {
+  from { opacity: .68; transform: scale(.94) translate3d(0, 0, 0); }
+  to { opacity: 1; transform: scale(1.06) translate3d(10px, 8px, 0); }
+}
+@keyframes jnSheen {
+  from { opacity: .3; transform: translate3d(-6%, -2%, 0) scale(1); }
+  to { opacity: .55; transform: translate3d(62%, 3%, 0) scale(1.12); }
+}
+@keyframes jnCoverFloat {
+  from { transform: rotate(-.7deg) translateY(0); }
+  to { transform: rotate(.1deg) translateY(-6px); }
+}
+@keyframes jnRise {
+  from { opacity: 0; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes jnBrushIn {
+  from { transform: scaleX(.15); opacity: .4; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+/* ==========================================================
+   八、响应式与低动效偏好
+   ========================================================== */
+@media (max-width: 1100px) {
+  .jn-hero-grid { gap: 28px; padding-top: 44px; padding-bottom: 36px; }
+}
+
+@media (max-width: 900px) {
+  .jn-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 34px;
+    padding-bottom: 28px;
+  }
+  .jn-hero-side { justify-content: center; }
+  .jn-header .cover-text h1 { letter-spacing: .1em; }
+  .jn-compact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 28px;
+    padding-bottom: 22px;
+  }
+  .jn-compact .desc { max-width: none; text-align: left; }
+}
+
+@media (max-width: 640px) {
+  /* 手机端不再显示封面插画，但把竖排诗句与「雨」闲章收成一枚右上角题签：
+     题签用横向 flex 托住竖排文字 + 小章，高约 105px，落在标题区内；
+     仅给眉题/站名/副题/简介让出右侧 82px，统计仍占整行。 */
+  .jn-hero-side {
+    display: flex;
+    position: absolute;
+    top: 30px;
+    right: 16px;
+    z-index: 3;
+    align-items: flex-start;
+    justify-content: flex-end;
+    pointer-events: none;
+  }
+  .jn-hero-side::before { display: none; }
+  /* 无诗句时手机端不保留题签与右侧让位，避免封面隐藏后留下空白列 */
+  .jn-hero-grid:not(.has-verse) .jn-hero-side { display: none; }
+  .jn-hero-side .jn-verse {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 2px 0 2px 9px;
+    border-left: 1px solid var(--line);
+  }
+  .jn-hero-side .jn-verse-text {
+    /* 竖排题签最多显示两列（两行诗句），后台填再多行也不压到标题 */
+    max-width: 45px;
+    overflow: hidden;
+    font-size: 12.5px;
+    line-height: 1.8;
+    letter-spacing: .16em;
+    color: var(--ink2);
+  }
+  .jn-hero-side .jn-verse-seal {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+  .jn-hero-grid.has-verse .cover-text > .eyebrow,
+  .jn-hero-grid.has-verse .cover-text > h1,
+  .jn-hero-grid.has-verse .cover-text > .sub,
+  .jn-hero-grid.has-verse .cover-text > .desc { margin-right: 82px; }
+
+  /* 搜索展开后的“取消”按钮与目录链接补足触控尺寸 */
+  .jn-header .search-form .search-cancel { min-width: 44px; min-height: 36px; padding: 0 8px; font-size: 13px; }
+  .post-toc a { display: flex; align-items: center; min-height: 36px; }
+  .featured-head a { display: inline-flex; align-items: center; min-height: 36px; }
+}
+
+@media (max-width: 600px) {
+  .jn-hero-grid { padding-top: 26px; padding-bottom: 20px; gap: 18px; }
+  .jn-header .eyebrow { margin-bottom: 10px; font-size: 11px; letter-spacing: .26em; }
+  .jn-header .cover-text h1 { font-size: 36px; letter-spacing: .08em; margin-bottom: 10px; }
+  .jn-header .cover-text .sub { font-size: 16px; letter-spacing: .14em; margin-bottom: 12px; }
+  .jn-header .cover-text .sub::before,
+  .jn-header .cover-text .sub::after { width: 16px; }
+  .jn-header .cover-text .sub::before { margin-right: 8px; }
+  .jn-header .cover-text .sub::after { margin-left: 8px; }
+  .jn-header .cover-text .desc { margin-bottom: 16px; font-size: 13px; line-height: 1.85; }
+  .jn-header .stats { margin-top: 14px; }
+  /* 手机端省掉一层大面积模糊光晕，只保留底雾、雨滴与静态雨丝 */
+  .jn-hero-wrap::after { display: none; }
+  .jn-sky::after { opacity: .42; filter: blur(20px); }
+  .jn-header .stat { padding: 2px 12px; }
+  .jn-header .stat b { font-size: 21px; }
+  .jn-header .stat span { font-size: 10px; letter-spacing: .08em; }
+  .jn-compact { padding-top: 22px; padding-bottom: 18px; }
+  .jn-compact h1 { font-size: 26px; }
+  .jn-compact .desc { font-size: 13px; }
+
+  .main-content { padding-top: 28px; }
+  .page-title { font-size: 22px; padding-bottom: 14px; }
+  .article { padding: 20px 16px; }
+  .article-content { font-size: 15.5px; line-height: 1.95; letter-spacing: 0; }
+  .article-content > p:first-of-type::first-letter { font-size: 2em; }
+  .comments { padding: 18px 16px; }
+
+  /* 底部留出返回顶部按钮（42px + 16px 边距）的位置，避免盖住页脚题记 */
+  .jn-footer { padding: 24px 0 66px; }
+  .jn-footer-inner { align-items: flex-start; gap: 14px; }
+  .jn-footer-meta { align-items: flex-start; margin-right: 0; text-align: left; }
+  .jn-colophon { margin-top: 20px; }
+}
+
+/* 窄屏手机（≤480）：主题下拉独占第二行并靠右，避免 390px 下搜索框被挤到只剩一个字；
+   聚焦展开时下拉隐藏，搜索框仍可占满首行（沿用骨架 .search-expanded 逻辑）。 */
+@media (max-width: 480px) {
+  .jn-header .cover-nav .base-theme-switch { order: 4; flex: 1 0 100%; }
+  .jn-header .cover-nav:not(.search-expanded) .base-theme-switch {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .jn-header .cover-nav .base-theme-switch select { flex: 0 0 auto; width: auto; }
+}
+
+/* 601–640px：骨架的手机触控尺寸只在 ≤600 生效，这段宽度补齐到 36px 以上 */
+@media (min-width: 601px) and (max-width: 640px) {
+  .tag-cloud a,
+  .side-links a,
+  .featured-link,
+  .article-tags a,
+  .read-more { min-height: 36px; display: inline-flex; align-items: center; }
+  .pagination a { min-height: 38px; display: inline-flex; align-items: center; }
+  .cat-list a { min-height: 40px; display: flex; align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jn-mist,
+  .jn-rain,
+  .jn-rain-canvas,
+  .jn-sky::after,
+  .jn-hero-wrap::before,
+  .jn-hero-wrap::after,
+  .jn-cover-art,
+  .jn-hero-grid .cover-text > *,
+  .jn-hero-side,
+  .page-title::after {
+    animation: none !important;
+  }
+  .jn-rain-canvas { display: none !important; }
+  .jn-sky { transform: none !important; }
+  .jn-seal { transition: none; opacity: .9; transform: rotate(-3deg); }
+  .jn-header .main-nav a::after,
+  .post-body h2 a,
+  .read-more,
+  .back-to-top { transition: none; }
+  .post-card:hover, .nav-card:hover { transform: none; }
+}

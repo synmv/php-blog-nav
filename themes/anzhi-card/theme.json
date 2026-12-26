@@ -1,0 +1,91 @@
+{
+  "author": "php-blog-nav",
+  "default_mode": "light",
+  "description": "蓝白卡片式 UI：浅灰底、白卡片、大圆角、柔和阴影。借鉴安知鱼的信息架构重新实现，含首页横幅、作者卡侧栏、文章目录与阅读进度。",
+  "name": "安和卡片",
+  "requires": {
+    "base": "1"
+  },
+  "screenshots": [],
+  "supports": {
+    "dark_mode": true,
+    "featured_nav": true,
+    "home_cover": true,
+    "post_cover": true,
+    "rightside": true,
+    "sidebar": true,
+    "toc": true,
+    "archive": true,
+    "essay": true
+  },
+  "version": "1.1.0",
+  "options": {
+    "az_avatar": {
+      "label": "作者头像图片 URL",
+      "type": "url",
+      "help": "留空则用站名首字渐变头像。可填外链或 uploads/ 相对路径。"
+    },
+    "az_author_name": {
+      "label": "作者显示名",
+      "type": "text",
+      "help": "留空则用站点名称。"
+    },
+    "az_author_desc": {
+      "label": "作者简介",
+      "type": "textarea",
+      "help": "留空则用站点描述。"
+    },
+    "az_announcement": {
+      "label": "侧栏公告",
+      "type": "textarea",
+      "help": "填写后侧栏显示公告卡；留空不显示。"
+    },
+    "az_home_title": {
+      "label": "首页横幅标题",
+      "type": "text",
+      "help": "留空则用站点名称。"
+    },
+    "az_home_subtitle": {
+      "label": "首页横幅副标题",
+      "type": "textarea",
+      "help": "留空则用站点描述。"
+    },
+    "az_menu": {
+      "label": "顶部菜单（JSON）",
+      "type": "json",
+      "help": "格式：[{\"label\":\"首页\",\"url\":\"/\"},{\"label\":\"归档\",\"url\":\"/?p=archive\"}]。留空用默认菜单（首页/网址导航/归档/说说/关于）。"
+    },
+    "az_social": {
+      "label": "社交链接（JSON）",
+      "type": "json",
+      "help": "格式：[{\"label\":\"GitHub\",\"url\":\"https://github.com/you\"}]，显示在作者卡下方。"
+    },
+    "az_copyright": {
+      "label": "文章版权声明",
+      "type": "textarea",
+      "default": "本文为本站原创内容，转载请注明出处。"
+    },
+    "az_reward": {
+      "label": "打赏二维码图片 URL",
+      "type": "url",
+      "help": "填写后文章末尾显示打赏区；留空不显示。"
+    },
+    "az_show_related": {
+      "label": "显示相关文章",
+      "type": "switch",
+      "default": "1"
+    },
+    "az_stale_days": {
+      "label": "文章过期提醒天数",
+      "type": "text",
+      "default": "180",
+      "help": "文章更新超过该天数显示提醒条；填 0 关闭。"
+    },
+    "az_friend_apply": {
+      "label": "开放友链申请",
+      "type": "switch",
+      "default": "1",
+      "help": "开启后导航页底部显示申请表单，提交后进入后台待审。"
+    }
+  }
+}

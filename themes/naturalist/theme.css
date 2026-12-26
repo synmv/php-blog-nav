@@ -1,0 +1,245 @@
+/* ==========================================================
+   博物学图鉴 · 装饰层
+   只放「风格性」规则：字体气质、编号、烫金细节。
+   结构与组件仍在 assets/css/style.css，颜色全部来自 tokens.css。
+   ========================================================== */
+
+/* 宋体标题的书卷气：略微收紧字距，避免中文标题松散 */
+h1, h2, h3, h4, .serif {
+  letter-spacing: .012em;
+}
+
+/* 图版编号（No.01）用等宽数字，避免页码跳动 */
+.sec-no,
+.featured-head .sec-no,
+.nav-group .sec-no {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .14em;
+}
+
+/* 正文首段首行缩进两字，贴近纸质读物 */
+.article-content > p:first-of-type::first-letter {
+  font-family: "Songti SC", "STSong", Georgia, serif;
+  font-size: 1.9em;
+  line-height: 1;
+  color: var(--green);
+  margin-right: .06em;
+}
+
+/* 页脚分隔线：烫金细线，收尾呼应封面标题 */
+.site-footer {
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 64px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* 博物学图鉴动效：图版轻摇 + 墨线下划线生长 */
+:root { --reveal-y: 12px; --reveal-dur: .7s; }
+.cover-art img { animation: natSway 7s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes natSway { from { transform: rotate(-.6deg); } to { transform: rotate(.6deg); } }
+.post-card h2 a, .az-archive-list a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%;
+  transition: background-size .45s ease;
+}
+.post-card h2 a:hover, .az-archive-list a:hover { background-size: 100% 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .cover-art img { animation: none; }
+}
+
+/* 博物 UI 美化 */
+.widget h3 { letter-spacing: .12em; }
+.post-card { border-radius: 6px; }
+.article-content h2 { border-bottom-style: double; }
+
+/* ==========================================================
+   UI 美化与动效增强（2026-12-15）：纸纹 / 墨晕 / 烫金饰线 / 图版卡片
+   ========================================================== */
+
+/* 细颗粒纸纹：只铺底纹，不压正文 */
+body {
+  background-image: radial-gradient(var(--nat-grain, rgba(92, 88, 72, .055)) .6px, transparent .7px);
+  background-size: 5px 5px;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) body { --nat-grain: rgba(255, 250, 235, .045); }
+}
+html[data-theme="dark"] body { --nat-grain: rgba(255, 250, 235, .045); }
+
+/* 页眉右上角淡墨晕染，缓慢游移 */
+.site-header { position: relative; overflow: hidden; }
+.site-header > .container { position: relative; z-index: 1; }
+/* ≤900 时 .base-header 为 display:contents（无盒子，overflow:hidden 失效），
+   伪元素的墨晕圆会超出视口右侧 70px，把移动端整页撑宽并导致横向滑动，这里直接隐藏 */
+@media (max-width: 900px) {
+  .site-header::after { display: none; }
+}
+.site-header::after {
+  content: ''; position: absolute; right: -70px; top: -90px; width: 340px; height: 340px;
+  border-radius: 50%; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle, var(--pale) 0%, transparent 68%);
+  opacity: .85; animation: natInkWash 18s ease-in-out infinite alternate;
+}
+@keyframes natInkWash {
+  from { transform: translate(0, 0) scale(1); opacity: .6; }
+  to { transform: translate(-46px, 34px) scale(1.14); opacity: 1; }
+}
+
+/* 章节标题前的一枚烫金菱形，像图鉴的卷首纹饰 */
+.sec-head h2::before {
+  content: '◆'; display: inline-block; margin-right: .45em;
+  font-size: .42em; color: var(--gold); vertical-align: .32em;
+  transition: color .25s ease;
+}
+@media (hover: hover) { .sec-head:hover h2::before { color: var(--green); } }
+
+/* 页面标题结尾嵌一枚金色菱形刻度，呼应页脚金线 */
+.page-title { position: relative; }
+.page-title::after {
+  content: ''; position: absolute; right: 2px; bottom: -5px; width: 8px; height: 8px;
+  background: var(--gold); transform: rotate(45deg);
+}
+
+/* 引用块：左上方叠一枚烫金开引号 */
+.article-content blockquote { position: relative; padding-left: 2.35em; }
+.article-content blockquote::before {
+  content: '\201C'; position: absolute; left: 9px; top: 2px;
+  font-family: var(--font-serif); font-size: 40px; line-height: 1;
+  color: var(--gold); opacity: .55; pointer-events: none;
+}
+
+/* 文章卡片：悬停时如翻动图版一样轻微错位，封面微推 */
+.post-card {
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, border-color .25s ease;
+}
+.post-cover img { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) {
+  .post-card:hover {
+    transform: translateY(-3px) rotate(-.35deg);
+    box-shadow: 0 10px 26px rgba(60, 58, 45, .16);
+    border-color: var(--gold);
+  }
+  .post-card:hover .post-cover img { transform: scale(1.04); }
+  .tag-cloud a:hover, .article-tags a:hover { transform: translateY(-1px); }
+  .site-footer:hover::before { width: 128px; }
+}
+.tag-cloud a, .article-tags a {
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+/* 正文链接：墨线下划线自左向右生长 */
+.article-content a {
+  text-decoration: none;
+  background-image: linear-gradient(var(--green), var(--green));
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px;
+  transition: background-size .3s ease, color .2s ease;
+}
+.article-content a:hover { background-size: 100% 1px; color: var(--green2); }
+
+/* 页脚金线随悬停延伸 */
+.site-footer::before { transition: width .45s cubic-bezier(.22, 1, .36, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header::after { animation: none; }
+  .post-card, .post-cover img, .article-content a, .site-footer::before,
+  .tag-cloud a, .article-tags a { transition: none; }
+  .post-card:hover { transform: none; }
+  .post-card:hover .post-cover img, .tag-cloud a:hover, .article-tags a:hover { transform: none; }
+}
+
+/* ==========================================================
+   动效批次 A（2026-12-15 晚）：生长藤蔓 / 落款印章 / 墨线进度
+   ========================================================== */
+
+/* 顶部阅读进度：墨绿到烫金的细墨线 */
+.read-progress {
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--gold));
+  box-shadow: none;
+}
+
+.article { position: relative; }
+
+/* 文章左侧藤蔓：贴在卡片内边距里，随阅读进度长出叶片 */
+.nat-vine {
+  position: absolute; left: 3px; top: 26px; bottom: 26px; width: 18px;
+  z-index: 0; pointer-events: none;
+}
+.nat-vine-stem { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nat-vine-stem path {
+  fill: none; stroke: var(--green2); stroke-width: 2; stroke-linecap: round;
+  vector-effect: non-scaling-stroke; opacity: .6;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+}
+.nat-leaf {
+  position: absolute; width: 13px; height: 6px; opacity: 0;
+  background: linear-gradient(135deg, var(--green2), var(--green));
+  transition: opacity .4s ease, transform .55s cubic-bezier(.34, 1.56, .64, 1);
+  transform: rotate(var(--rot, 24deg)) scale(.2);
+}
+.nat-leaf--r { left: 8px; border-radius: 0 100% 0 100%; transform-origin: 0 50%; }
+.nat-leaf--l {
+  right: 8px; border-radius: 100% 0 100% 0; transform-origin: 100% 50%;
+  transform: rotate(calc(var(--rot, 24deg) * -1)) scale(.2);
+}
+.nat-leaf--r.is-in { opacity: .9; transform: rotate(var(--rot, 24deg)) scale(1); }
+.nat-leaf--l.is-in { opacity: .9; transform: rotate(calc(var(--rot, 24deg) * -1)) scale(1); }
+.nat-bud {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%; opacity: 0;
+  background: var(--gold);
+  transition: opacity .35s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1);
+  transform: scale(.2);
+}
+.nat-bud.is-in { opacity: .85; transform: scale(1); }
+
+/* 窄屏：左侧藤蔓隐藏，改为文章正文上方一小枝藤蔓 */
+@media (max-width: 899px) {
+  .nat-vine { display: none; }
+}
+.nat-vine-inline { display: none; margin: 0 0 14px; }
+@media (max-width: 899px) {
+  .nat-vine-inline { display: block; }
+}
+.nat-vine-inline svg { display: block; width: min(220px, 72%); height: auto; overflow: visible; }
+.nat-sprig-stem {
+  stroke: var(--green2); stroke-width: 2; stroke-linecap: round; opacity: .65;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.15s cubic-bezier(.22, 1, .36, 1);
+}
+.nat-vine-inline.is-grown .nat-sprig-stem { stroke-dashoffset: 0; }
+.nat-sprig-leaf {
+  fill: var(--green2); opacity: 0;
+  transform: scale(.2); transform-box: fill-box; transform-origin: 0 50%;
+  transition: opacity .4s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1);
+  transition-delay: var(--d, 0s);
+}
+.nat-vine-inline.is-grown .nat-sprig-leaf { opacity: .88; transform: scale(1); }
+
+/* 文末落款印章：滚动到附近时像盖章一样压下 */
+.nat-seal-wrap { display: flex; justify-content: flex-end; padding: 8px 6px 0 0; }
+.nat-seal {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 5px 6px; border: 2px solid var(--red); border-radius: 4px;
+  color: var(--red); font-family: "Songti SC", "STSong", Georgia, serif;
+  font-size: 19px; font-weight: 700; line-height: 1.04;
+  box-shadow: inset 0 0 0 2px var(--paper2), inset 0 0 0 3.5px var(--red);
+  opacity: 0; transform: rotate(-9deg) scale(1.35);
+  transition: opacity .28s ease, transform .42s cubic-bezier(.34, 1.4, .64, 1);
+  pointer-events: none;
+}
+.nat-seal i { display: block; font-style: normal; }
+.nat-seal.is-in { opacity: .88; transform: rotate(-5deg) scale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nat-vine-stem path { stroke-dashoffset: 0 !important; }
+  .nat-sprig-stem { stroke-dashoffset: 0; transition: none; }
+  .nat-leaf, .nat-bud, .nat-sprig-leaf, .nat-seal { transition: none; }
+}

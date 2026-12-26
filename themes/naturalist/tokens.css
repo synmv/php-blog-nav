@@ -1,0 +1,98 @@
+/* ==========================================================
+   博物学图鉴 · 设计令牌
+   换肤只需改本文件的变量值，无需触碰 assets/css/style.css。
+   ========================================================== */
+:root {
+  /* 底色与文字 */
+  --paper:  #f7f5ee;
+  --paper2: #fffdf7;
+  --ink:    #2b2a25;
+  --ink2:   #5c5a50;
+
+  /* 主色 / 辅色 / 描边 */
+  --green:  #3d6647;
+  --green2: #6d9573;
+  --pale:   #e8eee3;
+  --line:   #d8d2c3;
+  --gold:   #b07d28;
+  --red:    #9c4a43;
+
+  /* 语义色 */
+  --on-accent: #fff;
+  --danger-bg: #f6e6e3;
+  --warn-bg:   #f5ecd7;
+  --warn-line: #e0cb9d;
+
+  /* 装饰性渐变与代码块 */
+  --hero-grad: linear-gradient(160deg, #eef2e8 0%, #f7f5ee 58%, #f3ecdc 100%);
+  --card-grad: linear-gradient(150deg, #eef2e8, #e5ebdf);
+  --code-bg:   #26382b;
+  --code-ink:  #e8eee3;
+
+  /* 悬浮按钮 */
+  --btn-grad:  linear-gradient(160deg, #4d7a59 0%, #3d6647 55%, #2f5138 100%);
+  --btn-grad-hover: linear-gradient(160deg, #5b8c6b 0%, #46754f 55%, #365e42 100%);
+  --btn-ink:   #fdfaf0;
+  --btn-line-hover: #c8963f;
+
+  /* 形状与阴影 */
+  --radius: 4px;
+  --shadow: 0 2px 14px rgba(60, 58, 45, .08);
+
+  /* 字体：标题用宋体承载书卷气 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+}
+
+/* ---------- 暗色模式 ----------
+   跟随系统偏好；用户手动切换时由 html[data-theme="dark"] 覆盖。
+   仅重定义令牌，不重复任何选择器规则。 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:  #191a17;
+    --paper2: #21231f;
+    --ink:    #e6e3d9;
+    --ink2:   #a8a496;
+    --green:  #7fb08a;
+    --green2: #9dc4a5;
+    --pale:   #2a2f27;
+    --line:   #3a3d35;
+    --gold:   #d0a04a;
+    --red:    #d98d84;
+    --on-accent: #14201a;
+    --danger-bg: #3a2724;
+    --warn-bg:   #37301f;
+    --warn-line: #5a4d31;
+    --hero-grad: linear-gradient(160deg, #23261f 0%, #191a17 58%, #221f18 100%);
+    --card-grad: linear-gradient(150deg, #24271f, #1e2119);
+    --code-bg:   #12140f;
+    --code-ink:  #cfd8ca;
+    --btn-grad:  linear-gradient(160deg, #4a7455 0%, #3a6145 55%, #2b4a34 100%);
+    --btn-grad-hover: linear-gradient(160deg, #578863 0%, #45704f 55%, #33553d 100%);
+    --shadow: 0 2px 14px rgba(0, 0, 0, .4);
+  }
+}
+
+html[data-theme="dark"] {
+  --paper:  #191a17;
+  --paper2: #21231f;
+  --ink:    #e6e3d9;
+  --ink2:   #a8a496;
+  --green:  #7fb08a;
+  --green2: #9dc4a5;
+  --pale:   #2a2f27;
+  --line:   #3a3d35;
+  --gold:   #d0a04a;
+  --red:    #d98d84;
+  --on-accent: #14201a;
+  --danger-bg: #3a2724;
+  --warn-bg:   #37301f;
+  --warn-line: #5a4d31;
+  --hero-grad: linear-gradient(160deg, #23261f 0%, #191a17 58%, #221f18 100%);
+  --card-grad: linear-gradient(150deg, #24271f, #1e2119);
+  --code-bg:   #12140f;
+  --code-ink:  #cfd8ca;
+  --btn-grad:  linear-gradient(160deg, #4a7455 0%, #3a6145 55%, #2b4a34 100%);
+  --btn-grad-hover: linear-gradient(160deg, #578863 0%, #45704f 55%, #33553d 100%);
+  --shadow: 0 2px 14px rgba(0, 0, 0, .4);
+}

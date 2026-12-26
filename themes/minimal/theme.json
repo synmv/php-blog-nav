@@ -1,0 +1,17 @@
+{
+  "name": "简约靛蓝",
+  "version": "1.0.0",
+  "author": "php-blog-nav",
+  "description": "纯白底、靛蓝强调色、无衬线标题、更大圆角。完全不覆盖任何模板，仅替换设计令牌——用于验证主题继承机制。",
+  "requires": {
+    "base": "1"
+  },
+  "supports": {
+    "dark_mode": true,
+    "post_cover": true,
+    "sidebar": true,
+    "featured_nav": true,
+    "home_cover": false
+  },
+  "screenshots": []
+}

@@ -1,0 +1,47 @@
+{
+  "name": "天使圣裁",
+  "version": "1.1.0",
+  "author": "php-blog-nav",
+  "description": "圣白羽翼与银甲圣剑：厚涂油画圣像、十字星芒光环、古金圣龛画框与银甲护角卡片。庄严留白与细腻光羽动效，支持明暗双模式。",
+  "requires": {
+    "base": "1"
+  },
+  "supports": {
+    "dark_mode": true,
+    "post_cover": true,
+    "sidebar": true,
+    "featured_nav": true,
+    "home_cover": true
+  },
+  "default_mode": "light",
+  "screenshots": [],
+  "options": {
+    "sj_eyebrow": {
+      "label": "首页眉题",
+      "type": "text",
+      "default": "Seraphic Judgment · 圣光与裁断"
+    },
+    "sj_subtitle": {
+      "label": "首页副题",
+      "type": "text",
+      "default": "执白翼为誓 · 以圣剑明断"
+    },
+    "sj_verse": {
+      "label": "圣龛侧铭文",
+      "type": "textarea",
+      "default": "以光明为铠\n以正义为剑",
+      "help": "每行一句，竖排显示在圣龛封面旁；留空则不显示。手机端自动改为横排小字。"
+    },
+    "sj_seal": {
+      "label": "文末圣裁印文字",
+      "type": "text",
+      "default": "圣裁",
+      "help": "最多显示前两个字，盖在文章末尾；留空则不显示圣裁印。"
+    },
+    "sj_footer_note": {
+      "label": "页脚圣徽铭文",
+      "type": "text",
+      "default": "白翼为誓 · 圣光长明"
+    }
+  }
+}

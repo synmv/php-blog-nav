@@ -1,0 +1,47 @@
+{
+  "name": "烟雨江南",
+  "version": "1.0.0",
+  "author": "php-blog-nav",
+  "description": "水墨江南风：宣纸纹理、烟雨晕染、青灰墨色与朱砂闲章。低饱和留白排版，适合读书笔记、随笔与生活记录。",
+  "requires": {
+    "base": "1"
+  },
+  "supports": {
+    "dark_mode": true,
+    "post_cover": true,
+    "sidebar": true,
+    "featured_nav": true,
+    "home_cover": true
+  },
+  "default_mode": "light",
+  "screenshots": [],
+  "options": {
+    "jn_eyebrow": {
+      "label": "首页眉题",
+      "type": "text",
+      "default": "杏花春雨 · 水墨江南"
+    },
+    "jn_subtitle": {
+      "label": "首页副题",
+      "type": "text",
+      "default": "一蓑烟雨任平生"
+    },
+    "jn_verse": {
+      "label": "首页竖排诗句",
+      "type": "textarea",
+      "default": "小楼一夜听春雨\n深巷明朝卖杏花",
+      "help": "每行一句，竖排显示在封面旁；留空则不显示。"
+    },
+    "jn_seal": {
+      "label": "文末闲章文字",
+      "type": "text",
+      "default": "听雨",
+      "help": "最多显示前两个字，盖在文章末尾；留空则不显示闲章。"
+    },
+    "jn_footer_note": {
+      "label": "页脚题记",
+      "type": "text",
+      "default": "白墙黛瓦 · 烟雨长廊"
+    }
+  }
+}

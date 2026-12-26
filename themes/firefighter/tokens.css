@@ -1,0 +1,191 @@
+/* ==========================================================
+   烈火消防 · 设计令牌（NERV 应急作战终端）
+   双模式完整配对：
+     :root                    = 暗夜模式（深渊黑底 + 猩红 + 钛银）
+     html[data-theme=light]   = 白天模式（浅灰纸底 + 深石墨字）
+   品牌区（页头/警报条/统计条/页脚）在两种模式下都保持深色，
+   因此额外提供 --on-dark / --accent-on-dark 等「深色底专用前景」令牌，
+   避免切换模式后出现深底深字或浅底浅字。
+   ========================================================== */
+
+/* ============ 暗夜模式（默认） ============ */
+:root {
+  /* ---- 参考稿语义色 ---- */
+  --void:      #050506;
+  --abyss:     #09090b;
+  --panel:     #0e0e12;
+  --panel2:    #141419;
+  --crimson:   #e60012;
+  --crimson-b: #ff2a38;
+  --crimson-d: #5e060d;
+  --crimson-g: rgba(230, 0, 18, .28);
+  --silver:    #d4d4d8;
+  --silver2:   #8e8e99;
+  --dim:       #585863;
+  --line:      #241619;
+  --line-hot:  #7a141c;
+  --shadow:    0 10px 28px rgba(0, 0, 0, .72);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, .85), 0 0 14px rgba(230, 0, 18, .18);
+  --ease-out:  cubic-bezier(.22, 1, .36, 1);
+  --glow:      0 0 0 1px rgba(230, 0, 18, .35), 0 0 22px rgba(230, 0, 18, .22);
+  --glow-soft: 0 0 14px rgba(230, 0, 18, .16);
+
+  /* ---- 骨架变量映射（style.css 依赖） ---- */
+  --paper:  var(--void);
+  --paper2: var(--panel);
+  --ink:    var(--silver);
+  --ink2:   var(--silver2);
+  --green:  var(--crimson);
+  --green2: var(--crimson-b);
+  --pale:   rgba(230, 0, 18, .12);
+  --gold:   var(--crimson-b);
+  --red:    var(--crimson-b);
+  --primary:      #e60012;
+  --primary-dark: #9e000c;
+
+  /* ---- 品牌深色区专用前景（两模式各自配对，勿直接用 --silver） ---- */
+  --brand-dark:      #0c0607;   /* 警报条 / 页脚 / 内页子导航 */
+  --brand-panel:     #141419;   /* 导航胶囊 / 统计卡 / 遥测盒 */
+  --brand-panel-2:   #140709;   /* 交替统计卡 */
+  --brand-line:      #4a151b;   /* 深色区描边 */
+  --on-dark:         #d4d4d8;   /* 深色底主文字 */
+  --on-dark-2:       #a8a8b2;   /* 深色底次文字（提亮，保证对比度） */
+  --on-dark-dim:     #7e7e88;   /* 深色底占位文字 */
+  --accent-on-dark:  #ff2a38;   /* 深色底强调红 */
+  --accent-on-light: #ff2a38;   /* 内容区强调红（深底上） */
+  --on-accent:       #050506;   /* 强调色底上的文字 */
+  --on-crimson:      #ffffff;   /* 红色选中/填充底上的文字 */
+
+  /* ---- 语义状态色 ---- */
+  --danger-bg: rgba(94, 6, 13, .45);
+  --warn-bg:   #1a090b;
+  --warn-line: #7a141c;
+
+  /* ---- 氛围 / 组件 ---- */
+  --scanline:        rgba(0, 0, 0, .24);
+  --scanline-opacity: .55;
+  --scroll-track:    #070709;
+  --scroll-thumb:    #3a0a0f;
+  --inset-bg:        #090607;
+  --inset-ink:       #a8a8b2;
+  --inset-accent:    #ff2a38;
+  --cover-base:      #09090c;
+  --cover-grid:      rgba(230, 0, 18, .08);
+  --title-glow:      0 0 24px rgba(230, 0, 18, .22);
+  --title-glow-hot:  0 0 34px rgba(230, 0, 18, .38), 0 0 8px rgba(255, 42, 56, .25);
+  --focus-ring:      #ff4754;
+  --focus-glow:      rgba(230, 0, 18, .24);
+
+  --hero-grad: radial-gradient(circle at 82% 38%, rgba(230, 0, 18, .12), transparent 52%),
+               linear-gradient(180deg, #0b0708 0%, #050506 100%);
+  --hero-grad-hot: radial-gradient(circle at 78% 35%, rgba(230, 0, 18, .22), transparent 55%),
+                   linear-gradient(180deg, #160406 0%, #090506 100%);
+  --card-grad: linear-gradient(135deg, #130709 0%, #09090c 100%);
+  --code-bg:   #070709;
+  --code-ink:  #d4d4d8;
+
+  --btn-grad:       linear-gradient(160deg, #ff2a38 0%, #e60012 55%, #b3000e 100%);
+  --btn-grad-hover: linear-gradient(160deg, #ff4754 0%, #f01220 55%, #cc0010 100%);
+  --btn-ink:        #050506;
+  --btn-line-hover: #ff2a38;
+
+  --radius: 2px;
+  --radius-pill: 2px;
+
+  /* ---- 字体体系 ---- */
+  --font-sans: "Bahnschrift", "DIN Alternate", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif;
+  --font-serif: "Bodoni MT", "Didot", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+/* ============ 白天模式（用户手动 data-theme="light"） ============
+   内容区转浅色纸底；品牌区仍保持深色（参考稿的深色顶栏/页脚），
+   所以 --on-dark 系列在此模式下改为亮色，保证两模式对比度一致。 */
+html[data-theme="light"] {
+  --void:      #f4f5f6;
+  --abyss:     #ffffff;
+  --panel:     #ffffff;
+  --panel2:    #f2f3f3;
+  --crimson:   #d71920;
+  --crimson-b: #ef292e;
+  --crimson-d: #b51218;
+  --crimson-g: rgba(215, 25, 32, .18);
+  --silver:    #202326;
+  --silver2:   #555b60;
+  --dim:       #7a8086;
+  --line:      #d9dcde;
+  --line-hot:  #e0b5b8;
+  --shadow:    0 2px 8px rgba(27, 32, 36, .08);
+  --shadow-hover: 0 8px 20px rgba(27, 32, 36, .14), 0 0 0 1px rgba(215, 25, 32, .12);
+
+  --paper:  var(--void);
+  --paper2: var(--panel);
+  --ink:    var(--silver);
+  --ink2:   var(--silver2);
+  --green:  var(--crimson);
+  --green2: var(--crimson-b);
+  --pale:   rgba(215, 25, 32, .08);
+  --gold:   var(--crimson);
+  --red:    var(--crimson);
+  --primary:      #d71920;
+  --primary-dark: #b51218;
+
+  /* 品牌区仍为深色：前景必须随之变亮 */
+  --brand-dark:      #181a1d;
+  --brand-panel:     #222529;
+  --brand-panel-2:   #2b2f34;
+  --brand-line:      #4a4f55;
+  --on-dark:         #f2f3f5;
+  --on-dark-2:       #c6cad0;
+  --on-dark-dim:     #9aa1a9;
+  --accent-on-dark:  #ff5964;   /* 亮红，配深色顶栏 */
+  --accent-on-light: #c21720;   /* 深红，配白色内容底（对比度 > 6:1） */
+  --on-accent:       #ffffff;
+  --on-crimson:      #ffffff;
+
+  --danger-bg: #fdecea;
+  --warn-bg:   #fdecea;
+  --warn-line: #d71920;
+
+  --scanline:         rgba(215, 25, 32, .045);
+  --scanline-opacity: .32;
+  --scroll-track:     #eceef0;
+  --scroll-thumb:     #c7cbd0;
+  --inset-bg:         #f2f3f5;
+  --inset-ink:        #555b60;
+  --inset-accent:     #c21720;
+  --cover-base:       #f7f3f3;
+  --cover-grid:       rgba(215, 25, 32, .07);
+  --title-glow:       none;
+  --title-glow-hot:   none;
+  --focus-ring:       #b51218;
+  --focus-glow:       rgba(215, 25, 32, .20);
+
+  --hero-grad:     linear-gradient(100deg, #141618 0%, #25282b 100%);
+  --hero-grad-hot: linear-gradient(100deg, #2a0a0c 0%, #3a1014 100%);
+  --card-grad:     linear-gradient(135deg, #f7f3f3 0%, #ffffff 100%);
+  --code-bg:       #17191b;
+  --code-ink:      #d4d4d8;
+
+  --btn-grad:       linear-gradient(160deg, #ef292e 0%, #d71920 55%, #b51218 100%);
+  --btn-grad-hover: linear-gradient(160deg, #ff4045 0%, #e31f26 55%, #c6141a 100%);
+  --btn-ink:        #ffffff;
+  --btn-line-hover: #ef292e;
+}
+
+/* 暴走模式：两模式各自维持可读的强调色 */
+body.beast-mode {
+  --crimson:   #ff1e2d;
+  --crimson-b: #ff4754;
+  --line-hot:  #ff1e2d;
+  --crimson-g: rgba(255, 30, 45, .42);
+}
+html[data-theme="light"] body.beast-mode {
+  --crimson:         #d71920;
+  --crimson-b:       #ef292e;
+  --line:            #e0b5b8;
+  --line-hot:        #d71920;
+  --accent-on-light: #b51218;
+  --accent-on-dark:  #ff5964;
+  --crimson-g:       rgba(215, 25, 32, .26);
+}

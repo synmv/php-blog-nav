@@ -1,0 +1,91 @@
+/* ==========================================================
+   简约靛蓝 · 设计令牌
+   本主题不提供任何 layout 模板，全部继承 themes/_base，
+   仅通过覆盖变量实现换肤——这是主题机制的最小可用验证。
+   ========================================================== */
+:root {
+  --paper:  #ffffff;
+  --paper2: #fbfbfd;
+  --ink:    #1a1c22;
+  --ink2:   #5f6472;
+
+  --green:  #4f46e5;
+  --green2: #818cf8;
+  --pale:   #eef0fe;
+  --line:   #e3e5ec;
+  --gold:   #0ea5e9;
+  --red:    #dc2626;
+
+  --on-accent: #fff;
+  --danger-bg: #fef2f2;
+  --warn-bg:   #fffbeb;
+  --warn-line: #fde68a;
+
+  --hero-grad: linear-gradient(165deg, #f5f6ff 0%, #ffffff 62%, #f0f4ff 100%);
+  --card-grad: linear-gradient(150deg, #f3f4ff, #eef1fe);
+  --code-bg:   #1e2233;
+  --code-ink:  #e6e9f5;
+
+  --btn-grad:  linear-gradient(160deg, #6366f1 0%, #4f46e5 55%, #4338ca 100%);
+  --btn-grad-hover: linear-gradient(160deg, #7c7ff5 0%, #5b52ea 55%, #4c40d4 100%);
+  --btn-ink:   #fff;
+  --btn-line-hover: #a5b4fc;
+
+  --radius: 10px;
+  --shadow: 0 2px 16px rgba(24, 26, 34, .07);
+}
+
+/* 标题改为无衬线，去掉书卷气 */
+:root {
+  --font-serif: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:  #101218;
+    --paper2: #171a22;
+    --ink:    #e8eaf2;
+    --ink2:   #9aa0b0;
+    --green:  #a5b4fc;
+    --green2: #818cf8;
+    --pale:   #1e2233;
+    --line:   #2b2f3c;
+    --gold:   #38bdf8;
+    --red:    #f87171;
+    --on-accent: #101218;
+    --danger-bg: #2a1b1b;
+    --warn-bg:   #2a2416;
+    --warn-line: #4d401f;
+    --hero-grad: linear-gradient(165deg, #191d29 0%, #101218 62%, #141827 100%);
+    --card-grad: linear-gradient(150deg, #1b1f2b, #161a24);
+    --code-bg:   #0b0d13;
+    --code-ink:  #cfd4e4;
+    --btn-grad:  linear-gradient(160deg, #5b52ea 0%, #4f46e5 55%, #3f36bf 100%);
+    --btn-grad-hover: linear-gradient(160deg, #6f6bef 0%, #5b52ea 55%, #4b41d2 100%);
+    --shadow: 0 2px 16px rgba(0, 0, 0, .5);
+  }
+}
+
+html[data-theme="dark"] {
+  --paper:  #101218;
+  --paper2: #171a22;
+  --ink:    #e8eaf2;
+  --ink2:   #9aa0b0;
+  --green:  #a5b4fc;
+  --green2: #818cf8;
+  --pale:   #1e2233;
+  --line:   #2b2f3c;
+  --gold:   #38bdf8;
+  --red:    #f87171;
+  --on-accent: #101218;
+  --danger-bg: #2a1b1b;
+  --warn-bg:   #2a2416;
+  --warn-line: #4d401f;
+  --hero-grad: linear-gradient(165deg, #191d29 0%, #101218 62%, #141827 100%);
+  --card-grad: linear-gradient(150deg, #1b1f2b, #161a24);
+  --code-bg:   #0b0d13;
+  --code-ink:  #cfd4e4;
+  --btn-grad:  linear-gradient(160deg, #5b52ea 0%, #4f46e5 55%, #3f36bf 100%);
+  --btn-grad-hover: linear-gradient(160deg, #6f6bef 0%, #5b52ea 55%, #4b41d2 100%);
+  --shadow: 0 2px 16px rgba(0, 0, 0, .5);
+}

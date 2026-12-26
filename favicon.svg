@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="站点图标">
+  <rect width="32" height="32" rx="7" fill="#33513a"/>
+  <path d="M7 11.2c3.1-1.5 6.2-1.5 8.8 0 2.6-1.5 5.7-1.5 8.8 0v10.4c-3.1-1.5-6.2-1.5-8.8 0-2.6-1.5-5.7-1.5-8.8 0z" fill="#f2eee1"/>
+  <path d="M16 11.2v10.4" stroke="#33513a" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M16 11.2c0-2.1 1.7-3.8 3.8-3.8" stroke="#c9a961" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="20.3" cy="7.1" r="1.5" fill="#c9a961"/>
+</svg>

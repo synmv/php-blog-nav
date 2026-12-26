@@ -1,0 +1,101 @@
+/* ==========================================================
+   安和卡片 · 设计令牌
+   蓝白卡片式 UI：浅灰蓝底 + 白卡片 + 主色蓝点缀。
+   令牌名沿用骨架约定（--green 实际为强调色），只映射取值。
+   ========================================================== */
+:root {
+  /* 底色与文字 */
+  --paper:  #f7f9fe;
+  --paper2: #ffffff;
+  --ink:    #1f2430;
+  --ink2:   #6b7280;
+
+  /* 主色 / 辅色 / 描边 */
+  --green:  #425aef;
+  --green2: #7b8cff;
+  --pale:   #eef1fe;
+  --line:   #e3e8f7;
+  --gold:   #f59e0b;
+  --red:    #e11d48;
+
+  /* 语义色 */
+  --on-accent: #fff;
+  --danger-bg: #fff1f2;
+  --warn-bg:   #fffbeb;
+  --warn-line: #fde68a;
+
+  /* 装饰渐变与代码块 */
+  --hero-grad: linear-gradient(135deg, #e8edff 0%, #f7f9fe 55%, #e6f4ff 100%);
+  --card-grad: linear-gradient(150deg, #dbe4ff, #eef1fe);
+  --code-bg:   #1e2436;
+  --code-ink:  #e6e9f5;
+
+  /* 悬浮按钮 */
+  --btn-grad:  linear-gradient(160deg, #5b74f5, #425aef 55%, #2f45c9);
+  --btn-grad-hover: linear-gradient(160deg, #7288f7, #5068f2 55%, #3a52d6);
+  --btn-ink:   #fff;
+  --btn-line-hover: #a5b4fc;
+
+  /* 形状、阴影、字体 */
+  --radius: 16px;
+  --shadow: 0 8px 30px rgba(66, 90, 239, .08);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: var(--font-sans);
+
+  /* 本主题私有令牌 */
+  --az-shadow-hover: 0 16px 40px rgba(66, 90, 239, .16);
+  --az-hero-tint: #425aef;
+}
+
+/* ---------- 暗色模式 ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:  #18171d;
+    --paper2: #1f1e28;
+    --ink:    #eceaf4;
+    --ink2:   #a3a0b5;
+    --green:  #8b9dff;
+    --green2: #aab8ff;
+    --pale:   #262840;
+    --line:   #2e2c3d;
+    --gold:   #fbbf24;
+    --red:    #fb7185;
+    --on-accent: #14152b;
+    --danger-bg: #3a1f2b;
+    --warn-bg:   #37301f;
+    --warn-line: #5a4d31;
+    --hero-grad: linear-gradient(135deg, #23233d 0%, #18171d 55%, #1b2438 100%);
+    --card-grad: linear-gradient(150deg, #2a2c4a, #23233d);
+    --code-bg:   #12121c;
+    --code-ink:  #d7dbf2;
+    --btn-grad:  linear-gradient(160deg, #7288f7, #5b74f5 55%, #425aef);
+    --btn-grad-hover: linear-gradient(160deg, #8b9dff, #7288f7 55%, #5068f2);
+    --shadow: 0 8px 30px rgba(0, 0, 0, .35);
+    --az-shadow-hover: 0 16px 40px rgba(0, 0, 0, .5);
+  }
+}
+
+html[data-theme="dark"] {
+  --paper:  #18171d;
+  --paper2: #1f1e28;
+  --ink:    #eceaf4;
+  --ink2:   #a3a0b5;
+  --green:  #8b9dff;
+  --green2: #aab8ff;
+  --pale:   #262840;
+  --line:   #2e2c3d;
+  --gold:   #fbbf24;
+  --red:    #fb7185;
+  --on-accent: #14152b;
+  --danger-bg: #3a1f2b;
+  --warn-bg:   #37301f;
+  --warn-line: #5a4d31;
+  --hero-grad: linear-gradient(135deg, #23233d 0%, #18171d 55%, #1b2438 100%);
+  --card-grad: linear-gradient(150deg, #2a2c4a, #23233d);
+  --code-bg:   #12121c;
+  --code-ink:  #d7dbf2;
+  --btn-grad:  linear-gradient(160deg, #7288f7, #5b74f5 55%, #425aef);
+  --btn-grad-hover: linear-gradient(160deg, #8b9dff, #7288f7 55%, #5068f2);
+  --shadow: 0 8px 30px rgba(0, 0, 0, .35);
+  --az-shadow-hover: 0 16px 40px rgba(0, 0, 0, .5);
+}

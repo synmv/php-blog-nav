@@ -1,0 +1,59 @@
+# ============================================================
+#  安全配置（Apache）
+#  Nginx 用户请改用等价配置，见 README「部署安全」一节。
+# ============================================================
+
+# 禁止目录列表
+<IfModule mod_autoindex.c>
+  IndexIgnore *
+</IfModule>
+
+# 强制目录默认入口为 index.php
+# 部分共享主机默认 DirectoryIndex 只认 index.html / default.php，
+# 访问主域名时不会进入 index.php，自然也就不会触发「未安装 → 安装向导」的跳转。
+<IfModule mod_dir.c>
+  DirectoryIndex index.php index.html
+</IfModule>
+
+# 禁止直接访问内部目录：项目记忆、文档、静态快照、主题模板
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # .workbuddy（项目记忆/截图）、docs（设计文档）、html-preview（预览快照）、preview（主题预览稿）、cache（编译缓存）
+  RewriteRule ^(\.workbuddy|docs|html-preview|preview|cache)(/|$) - [F,L]
+
+  # 主题模板不是入口，只能被 PHP include，禁止直接请求
+  RewriteRule ^themes/[^/]+/layout(/|$) - [F,L]
+</IfModule>
+
+# 禁止下载源码/配置/日志类文件（install.sql 泄露表结构是典型信息泄露面）
+<FilesMatch "(^\.|\.(sql|md|log|ini|bak|dist|lock|yml|yaml)$|^config\.example\.php$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# 统一字符集，避免部分服务器把 .css/.js 当 latin-1 解析
+<IfModule mod_mime.c>
+  AddDefaultCharset UTF-8
+</IfModule>
+
+# 静态资源缓存（带 ?v= 版本号时可长期缓存）
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+</IfModule>
+
+# 压缩
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
