@@ -471,9 +471,17 @@ admin_header('站点设置');
         <tr><td><code>link.create</code></td><td>新增单条网址</td><td>name、url、category、description、icon、sort_order、client_id</td></tr>
         <tr><td><code>link.batch</code></td><td>批量新增网址（≤50）</td><td>links: [{name, url, category, ...}]</td></tr>
         <tr><td><code>moment.create</code></td><td>发布说说</td><td>content、images（图片地址数组）、status、client_id</td></tr>
+        <tr><td><code>post.update</code></td><td>更新文章（传任意子集字段，未传字段保持原值）</td><td>id（或 post_id）+ title、content、excerpt、category、tags、slug、cover、status</td></tr>
+        <tr><td><code>post.delete</code></td><td>删除文章（同时删除标签关联）</td><td>id（或 post_id）、client_id</td></tr>
+        <tr><td><code>link.update</code></td><td>更新网址（传任意子集字段）</td><td>id（或 link_id）+ name、url、category、description、icon、sort_order、client_id</td></tr>
+        <tr><td><code>link.delete</code></td><td>删除网址</td><td>id（或 link_id）、client_id</td></tr>
+        <tr><td><code>moment.update</code></td><td>更新说说（可传 images: [] 清空图片）</td><td>id（或 moment_id）+ content、images、status、client_id</td></tr>
+        <tr><td><code>moment.delete</code></td><td>删除说说</td><td>id（或 moment_id）、client_id</td></tr>
+        <tr><td><code>upload</code></td><td>上传图片到 uploads/ 并返回可访问地址</td><td>multipart/form-data：file（或 image）、purpose</td></tr>
       </tbody>
     </table>
-    <p class="muted">分类与标签可直接传名称，不存在时会自动创建；<code>status=0</code> 表示草稿，默认发布。写操作支持 <code>client_id</code> 幂等键，重复提交不会重复写入（返回 <code>duplicate:true</code>）。</p>
+    <p class="muted">分类与标签可直接传名称，不存在时会自动创建；<code>status=0</code> 表示草稿，默认发布。写操作支持 <code>client_id</code> 幂等键，重复提交不会重复写入（返回 <code>duplicate:true</code>）。更新与删除通过 <code>id</code>（也接受 <code>post_id</code> / <code>link_id</code> / <code>moment_id</code>）定位记录。</p>
+    <p class="muted"><code>upload</code> 的 <code>purpose</code> 可选值：<code>image</code>（默认，≤2MB）、<code>post</code>（正文图片，≤8MB）、<code>post-cover</code>（文章封面，≤3MB）、<code>moment</code>（说说图片，≤2MB）、<code>link-icon</code>（网址图标，≤1MB）、<code>avatar</code>（头像，≤2MB）；支持 jpg/png/gif/webp，返回的 <code>url</code> 可直接填入 cover / icon / images 字段。</p>
 
     <h4>示例：让 WorkBuddy 新建文章</h4>
     <pre class="code-block">curl -X POST "<?= e($endpoint) ?>" \
@@ -498,6 +506,34 @@ admin_header('站点设置');
       {"name": "示例站", "url": "https://example.com", "category": "设计资源"}
     ]
   }'</pre>
+
+    <h4>示例：更新 / 删除文章、网址、说说</h4>
+    <pre class="code-block"># 更新文章（只需传要改的字段）
+curl -X POST "<?= e($endpoint) ?>" -H "Content-Type: application/json" -H "Authorization: Bearer 你的令牌" \
+  -d '{"action":"post.update","id":12,"title":"新标题","status":1}'
+
+# 删除文章（也可用于 link.delete / moment.delete）
+curl -X POST "<?= e($endpoint) ?>" -H "Content-Type: application/json" -H "Authorization: Bearer 你的令牌" \
+  -d '{"action":"post.delete","id":12,"client_id":"del-post-12"}'
+
+# 更新网址（url 与已有其他网址重复时返回 409）
+curl -X POST "<?= e($endpoint) ?>" -H "Content-Type: application/json" -H "Authorization: Bearer 你的令牌" \
+  -d '{"action":"link.update","link_id":5,"name":"新名称","category":"设计资源"}'
+
+# 更新说说（images 传 [] 清空图片，status=0 隐藏）
+curl -X POST "<?= e($endpoint) ?>" -H "Content-Type: application/json" -H "Authorization: Bearer 你的令牌" \
+  -d '{"action":"moment.update","id":3,"content":"更新后的内容","images":[]}'</pre>
+
+    <h4>示例：上传图片</h4>
+    <pre class="code-block">curl -X POST "<?= e($endpoint) ?>" \
+  -H "Authorization: Bearer 你的令牌" \
+  -F "action=upload" \
+  -F "purpose=post" \
+  -F "file=@D:/images/demo.png"
+# 或先上传再填地址：
+curl -X POST "<?= e($endpoint) ?>" \
+  -H "Authorization: Bearer 你的令牌" \
+  -F "action=post.update" -F "id=12" -F "cover=@D:/images/cover.jpg"</pre>
     <p class="muted">成功返回 <code>{"ok": true, ...}</code>，失败返回 <code>{"ok": false, "error": "..."}</code> 并附带相应 HTTP 状态码。</p>
   </details>
 </div>

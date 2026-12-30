@@ -206,14 +206,24 @@ location ^~ /uploads/ {
 | `post.create` | 新建文章 | `title`、`content`（必填），`excerpt`、`category`、`tags`、`slug`、`cover`、`status`、`client_id` |
 | `link.create` | 新增单条网址 | `name`、`url`（必填），`category`、`description`、`icon`、`sort_order`、`client_id` |
 | `link.batch` | 批量新增网址（≤50 条） | `links`: 对象数组，每项同 `link.create` |
+| `post.update` | 更新文章（传任意子集字段，未传保持不变） | `id`（或 `post_id`），`title`、`content`、`excerpt`、`category`、`tags`、`slug`、`cover`、`status`、`client_id` 可选 |
+| `post.delete` | 删除文章（同时删除标签关联；本系统上传的封面会一并清理） | `id`（或 `post_id`）、`client_id` |
+| `link.update` | 更新网址（传任意子集字段） | `id`（或 `link_id`），`name`、`url`、`category`、`description`、`icon`、`sort_order`、`client_id` 可选；`url` 与其他网址重复返回 409 |
+| `link.delete` | 删除网址 | `id`（或 `link_id`）、`client_id` |
+| `moment.create` | 发布说说 | `content`、`images`（图片地址数组，≤9 张）、`status`、`client_id` |
+| `moment.update` | 更新说说（`images: []` 清空图片，`status=0` 隐藏） | `id`（或 `moment_id`），`content`、`images`、`status`、`client_id` 可选 |
+| `moment.delete` | 删除说说 | `id`（或 `moment_id`）、`client_id` |
+| `upload` | 上传图片到 `uploads/` 并返回可访问地址 | `multipart/form-data`：`file`（或 `image`）必填，`purpose` 可选 |
 
-> 分类与标签可直接传**名称**，不存在时自动创建（原子 upsert，并发安全）；`status=0` 存为草稿，默认 `1` 发布。成功返回 `{"ok":true,...}`，失败返回 `{"ok":false,"error":"..."}` 及对应 HTTP 状态码（400/401/405/413/503/500）。
+> 分类与标签可直接传**名称**，不存在时自动创建（原子 upsert，并发安全）；`status=0` 存为草稿，默认 `1` 发布。成功返回 `{"ok":true,...}`，失败返回 `{"ok":false,"error":"..."}` 及对应 HTTP 状态码（400/401/404/405/409/413/503/500）。
+>
+> `upload` 的 `purpose` 取值：`image`（默认，≤2MB）、`post`（正文图片，≤8MB）、`post-cover`（文章封面，≤3MB）、`moment`（说说图片，≤2MB）、`link-icon`（网址图标，≤1MB）、`avatar`（头像，≤2MB）；支持 jpg/png/gif/webp。也可直接以 multipart 表单提交 `post.update` 并附带 `cover` 文件上传新封面。
 >
 > `icon` 可传 emoji（如 `🔗`）或图片地址（`https://…/favicon.ico`）；留空时前台自动使用该网址的 `/favicon.ico`。`cover` 支持 `http(s)://` 外链或站点内相对路径（如 `uploads/cover.jpg`）。
 
 ### 幂等写入（防重复）
 
-`post.create` 与 `link.create` 支持可选参数 `client_id`（字母、数字及 `. _ : -`，最长 64 字符）。同一 `client_id` 重复提交时，服务端不会重复写入，而是返回首次创建的记录，并带 `duplicate:true` 标记。这对「客户端超时重试」尤其有用——用同一次操作生成的唯一 `client_id` 即可保证只写一次。
+`post.create`、`link.create`、`moment.create` 及全部更新/删除动作（`post.update`、`post.delete`、`link.update`、`link.delete`、`moment.update`、`moment.delete`）支持可选参数 `client_id`（字母、数字及 `. _ : -`，最长 64 字符）。同一 `client_id` 重复提交时，服务端不会重复写入，而是返回已有记录并带 `duplicate:true` 标记。这对「客户端超时重试」尤其有用——用同一次操作生成的唯一 `client_id` 即可保证只写一次。更新/删除动作的幂等键由 `client_id` 与请求内容指纹组成，同一 `client_id` 改传不同内容视为不同请求。
 
 > 幂等依赖 `api_idempotency` 表（安装向导会自动创建）。老站点升级时请执行一次增量建表：
 > ```sql
@@ -278,6 +288,22 @@ curl -X POST "http://你的域名/php-blog-nav/api.php" \
       {"name": "MDN", "url": "https://developer.mozilla.org", "category": "设计资源"}
     ]
   }'
+
+# 4) 更新 / 删除（传任意子集字段；删除时只需 id）
+curl -X POST "http://你的域名/php-blog-nav/api.php" \
+  -H "Authorization: Bearer 你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{"action":"post.update","id":12,"title":"新标题","status":0}'
+
+curl -X POST "http://你的域名/php-blog-nav/api.php" \
+  -H "Authorization: Bearer 你的令牌" \
+  -H "Content-Type: application/json" \
+  -d '{"action":"link.delete","id":5}'
+
+# 5) 上传图片（multipart），返回的 url 可直接填入 cover / icon / images
+curl -X POST "http://你的域名/php-blog-nav/api.php" \
+  -H "Authorization: Bearer 你的令牌" \
+  -F "action=upload" -F "purpose=post" -F "file=@D:/images/demo.png"
 ```
 
 在 WorkBuddy 里可直接说：「调用本站 API，把刚才整理的 10 个网址用 `link.batch` 收录到『设计资源』分类」，并提供接口地址与令牌即可。
